@@ -23,13 +23,13 @@ const FacebookIcon = ({ className }: { className?: string }) => (
 );
 
 // Opening hours schedule (Google Maps)
-const SCHEDULE: ({ open: number; close: number; appointmentOnly?: boolean } | null)[] = [
+export const SCHEDULE: ({ open: number; close: number; appointmentOnly?: boolean } | null)[] = [
   { open: 600, close: 1020, appointmentOnly: true }, // Zo: 10:00–17:00 op afspraak
-  { open: 540, close: 1080 },  // Ma: 09:00–18:00
-  { open: 540, close: 1080 },  // Di: 09:00–18:00
-  { open: 540, close: 1080 },  // Wo: 09:00–18:00
-  { open: 540, close: 1080 },  // Do: 09:00–18:00
-  { open: 540, close: 1080 },  // Vr: 09:00–18:00
+  { open: 540, close: 1020 },  // Ma: 09:00–17:00
+  { open: 540, close: 1020 },  // Di: 09:00–17:00
+  { open: 540, close: 1020 },  // Wo: 09:00–17:00
+  { open: 540, close: 1020 },  // Do: 09:00–17:00
+  { open: 540, close: 1020 },  // Vr: 09:00–17:00
   { open: 600, close: 1020 },  // Za: 10:00–17:00
 ];
 
