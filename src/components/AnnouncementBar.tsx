@@ -24,7 +24,7 @@ const FacebookIcon = ({ className }: { className?: string }) => (
 
 // Opening hours schedule (Google Maps)
 export const SCHEDULE: ({ open: number; close: number; appointmentOnly?: boolean } | null)[] = [
-  { open: 600, close: 1020, appointmentOnly: true }, // Zo: 10:00–17:00 op afspraak
+  { open: 600, close: 1020, appointmentOnly: true }, // Zo: uitsluitend op afspraak (boekbaar 10:00–17:00)
   { open: 540, close: 1020 },  // Ma: 09:00–17:00
   { open: 540, close: 1020 },  // Di: 09:00–17:00
   { open: 540, close: 1020 },  // Wo: 09:00–17:00
@@ -41,12 +41,11 @@ const fmtTime = (mins: number) => {
   return `${h}:${m}`;
 };
 
-const getIsOpen = (): { isOpen: boolean; label: string; openLabel: string } => {
+export const getIsOpen = (now = new Date()): { isOpen: boolean; label: string; openLabel: string } => {
   if (isAppointmentOnlyToday()) {
     return { isOpen: false, label: "Vandaag enkel op afspraak", openLabel: "Maak afspraak" };
   }
 
-  const now = new Date();
   const day = now.getDay();
   const time = now.getHours() * 60 + now.getMinutes();
   const today = SCHEDULE[day];
@@ -57,7 +56,7 @@ const getIsOpen = (): { isOpen: boolean; label: string; openLabel: string } => {
 
   if (time >= today.open && time < today.close) {
     if (today.appointmentOnly) {
-      return { isOpen: true, label: `Op afspraak tot ${fmtTime(today.close)}`, openLabel: "Maak afspraak" };
+      return { isOpen: true, label: "Op afspraak geopend", openLabel: "Maak afspraak" };
     }
     return { isOpen: true, label: `Open tot ${fmtTime(today.close)}`, openLabel: "Maak afspraak" };
   }

@@ -58,7 +58,7 @@ const openingHours = [
   { day: "Donderdag", time: "09:00 - 17:00" },
   { day: "Vrijdag", time: "09:00 - 17:00" },
   { day: "Zaterdag", time: "10:00 - 17:00" },
-  { day: "Zondag", time: "10:00 - 17:00 · op afspraak" },
+  { day: "Zondag", time: "Uitsluitend op afspraak" },
 ];
 
 const ContactForm = () => {
