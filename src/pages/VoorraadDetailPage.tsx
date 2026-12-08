@@ -76,6 +76,23 @@ const VoorraadDetailPage = () => {
     [photoUrls.length]
   );
 
+  // Lightbox: Escape sluit, pijltjestoetsen bladeren, pagina scrolt niet mee
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxOpen(false);
+      else if (e.key === "ArrowRight") navigateLightbox(1);
+      else if (e.key === "ArrowLeft") navigateLightbox(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [lightboxOpen, navigateLightbox]);
+
   const title = vehicle ? `${vehicle.merk} ${vehicle.model}` : "Laden...";
   const metaTitle = vehicle
     ? `${vehicle.merk} ${vehicle.model} ${vehicle.bouwjaar || ""} | Platin Automotive`
@@ -449,23 +466,26 @@ const VoorraadDetailPage = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-xl flex items-center justify-center"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Foto's van ${title}`}
+            className="fixed inset-0 z-[10000] bg-background/95 backdrop-blur-xl flex items-center justify-center"
             onClick={() => setLightboxOpen(false)}
           >
-            <button onClick={() => setLightboxOpen(false)} className="absolute top-5 right-5 text-foreground hover:text-primary transition-colors z-10">
+            <button aria-label="Sluiten" onClick={() => setLightboxOpen(false)} className="absolute top-5 right-5 text-foreground hover:text-primary transition-colors z-10">
               <X className="w-6 h-6" />
             </button>
             {photoUrls.length > 1 && (
               <>
-                <button onClick={(e) => { e.stopPropagation(); navigateLightbox(-1); }} className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/60 hover:text-foreground transition-colors z-10">
+                <button aria-label="Vorige foto" onClick={(e) => { e.stopPropagation(); navigateLightbox(-1); }} className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/60 hover:text-foreground transition-colors z-10">
                   <ChevronLeft className="w-10 h-10" />
                 </button>
-                <button onClick={(e) => { e.stopPropagation(); navigateLightbox(1); }} className="absolute right-4 top-1/2 -translate-y-1/2 text-foreground/60 hover:text-foreground transition-colors z-10">
+                <button aria-label="Volgende foto" onClick={(e) => { e.stopPropagation(); navigateLightbox(1); }} className="absolute right-4 top-1/2 -translate-y-1/2 text-foreground/60 hover:text-foreground transition-colors z-10">
                   <ChevronRight className="w-10 h-10" />
                 </button>
               </>
             )}
-            <div className="relative w-[90vw] h-[85vh] flex items-center justify-center overflow-hidden" onClick={(e) => e.stopPropagation()}>
+            <div className="relative w-[94vw] lg:w-[90vw] h-[85vh] flex items-center justify-center overflow-hidden" onClick={(e) => e.stopPropagation()}>
               <AnimatePresence initial={false} custom={slideDirection} mode="popLayout">
                 <motion.img
                   key={selectedPhoto}
@@ -475,9 +495,17 @@ const VoorraadDetailPage = () => {
                   animate="center"
                   exit="exit"
                   transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
+                  drag={photoUrls.length > 1 ? "x" : false}
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.25}
+                  onDragEnd={(_e, info) => {
+                    if (info.offset.x < -60) navigateLightbox(1);
+                    else if (info.offset.x > 60) navigateLightbox(-1);
+                  }}
                   src={photoUrls[selectedPhoto]}
                   alt={`${title} foto ${selectedPhoto + 1}`}
-                  className="max-w-full max-h-full object-contain absolute"
+                  className="max-w-full max-h-full object-contain absolute cursor-grab active:cursor-grabbing"
+                  draggable={false}
                 />
               </AnimatePresence>
             </div>
