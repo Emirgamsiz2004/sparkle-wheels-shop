@@ -18,8 +18,8 @@ const DetailingCTASection = () => {
           {/* Text */}
           <div>
             <div className="inline-flex items-center gap-2 mb-4">
-              <Sparkles className="w-4 h-4 text-amber-400" />
-              <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-amber-400">
+              <Sparkles className="w-4 h-4 text-muted-foreground" />
+              <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground">
                 Auto Detailing
               </p>
             </div>

@@ -30,7 +30,7 @@ const pakketten = [
   },
   {
     naam: "Reiniging + Polijsten",
-    tag: "Meest gekozen",
+    tag: "Complete behandeling",
     vanaf: 449,
     duur: "± halve dag",
     populair: true,
@@ -97,8 +97,8 @@ const DetailingPakkettenSection = () => {
         >
           <div>
             <div className="inline-flex items-center gap-2 mb-3">
-              <Sparkles className="w-4 h-4 text-amber-400" />
-              <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-amber-400">
+              <Sparkles className="w-4 h-4 text-muted-foreground" />
+              <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground">
                 Auto Detailing
               </p>
             </div>
@@ -127,12 +127,12 @@ const DetailingPakkettenSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className={`relative flex flex-col h-full rounded-xl border p-7 bg-card ${
-                p.populair ? "border-amber-400/50" : "border-border"
+              className={`relative flex flex-col h-full border p-7 bg-card ${
+                p.populair ? "border-foreground/40" : "border-border"
               }`}
             >
               {p.populair && (
-                <span className="absolute -top-2.5 left-7 bg-amber-400 text-background text-[10px] font-semibold tracking-[0.15em] uppercase px-2.5 py-1 rounded">
+                <span className="absolute -top-2.5 left-7 bg-foreground text-background text-[10px] font-semibold tracking-[0.15em] uppercase px-2.5 py-1">
                   Meest gekozen
                 </span>
               )}
@@ -159,7 +159,7 @@ const DetailingPakkettenSection = () => {
                           key={item}
                           className="flex gap-2.5 text-sm font-body text-muted-foreground"
                         >
-                          <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-foreground/60 shrink-0 mt-0.5" />
                           {item}
                         </li>
                       ))}
@@ -170,7 +170,7 @@ const DetailingPakkettenSection = () => {
 
               <Link
                 to={`/diensten/auto-detailing?pakket=${p.cfgId}`}
-                className="group inline-flex items-center justify-center gap-2 w-full bg-foreground text-background px-5 py-3 text-xs font-semibold tracking-[0.15em] uppercase hover:bg-primary hover:text-primary-foreground transition-all duration-300 rounded-lg"
+                className="group inline-flex items-center justify-center gap-2 w-full bg-foreground text-background px-5 py-3 text-xs font-semibold tracking-[0.15em] uppercase hover:bg-primary hover:text-primary-foreground transition-all duration-300"
               >
                 Bekijk & boek
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
