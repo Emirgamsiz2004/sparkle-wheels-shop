@@ -42,7 +42,17 @@ const FEED_HEADERS = {
   "Accept-Language": "nl-NL,nl;q=0.9,en;q=0.8",
 };
 
+// In-memory cache (per warme functie-instantie). De externe feed scrapen
+// kost seconden; met deze cache antwoorden herhaalde bezoeken in ms.
+const LIST_TTL_MS = 120_000; // 2 min — voorraad wijzigt niet vaker
+const DETAIL_TTL_MS = 300_000; // 5 min per voertuig
+let listCache: { at: number; vehicles: any[] } | null = null;
+const detailCache = new Map<string, { at: number; detail: any }>();
+
 async function fetchList() {
+  if (listCache && Date.now() - listCache.at < LIST_TTL_MS) {
+    return listCache.vehicles;
+  }
   const res = await fetch(LIST_URL, { headers: FEED_HEADERS });
   if (!res.ok) throw new Error(`Feed returned ${res.status}`);
   const html = await res.text();
@@ -86,12 +96,19 @@ async function fetchList() {
     console.error(
       `[fetch-voorraad] Feed gaf 0 advertenties terug (html lengte ${html.length}). Mogelijk geblokkeerd door leverancier.`
     );
+  } else {
+    // Alleen succesvolle, gevulde resultaten cachen
+    listCache = { at: Date.now(), vehicles };
   }
 
   return vehicles;
 }
 
 async function fetchDetail(detailPath: string) {
+  const cached = detailCache.get(detailPath);
+  if (cached && Date.now() - cached.at < DETAIL_TTL_MS) {
+    return cached.detail;
+  }
   const url = `${BASE}${detailPath}`;
   const res = await fetch(url, { headers: FEED_HEADERS });
 
@@ -181,7 +198,7 @@ async function fetchDetail(detailPath: string) {
     marktplaatsUrl = mpMatch[1];
   }
 
-  return {
+  const detail = {
     fotos,
     beschrijving,
     opties,
@@ -208,6 +225,8 @@ async function fetchDetail(detailPath: string) {
       acceleratie,
     },
   };
+  detailCache.set(detailPath, { at: Date.now(), detail });
+  return detail;
 }
 
 async function syncAutodealersPricesToDatabase(supabase: ReturnType<typeof createClient>, vehicles: any[]) {
