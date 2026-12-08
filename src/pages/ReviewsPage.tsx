@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ReviewAvatar from "@/components/ReviewAvatar";
 
 interface Review {
   author_name: string;
@@ -118,14 +119,7 @@ const ReviewsPage = () => {
                   className="border border-border bg-card p-6 flex flex-col transition-colors duration-300 hover:border-primary/30"
                 >
                   <div className="flex items-center gap-3 mb-4">
-                    <img
-                      src={review.profile_photo_url}
-                      alt={review.author_name}
-                      className="w-10 h-10 rounded-full object-cover shrink-0"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(review.author_name)}&background=2a2018&color=c4a882&size=40&bold=true`;
-                      }}
-                    />
+                    <ReviewAvatar name={review.author_name} photoUrl={review.profile_photo_url} sizeClass="w-10 h-10" textClass="text-[13px]" />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-body font-medium text-foreground truncate">{review.author_name}</p>
                       <div className="flex items-center gap-1.5">

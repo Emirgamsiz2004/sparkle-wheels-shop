@@ -49,12 +49,40 @@ serve(async (req) => {
       .select("slug, created_at")
       .eq("published", true);
 
-    // Vehicles still on sale (use feed_id as URL id matches /voorraad/:id)
-    const { data: vehicles } = await supabase
-      .from("vehicles")
-      .select("feed_id, updated_at, status")
-      .in("status", ["te_koop", "gereserveerd", "consignatie"])
-      .not("feed_id", "is", null);
+    // Voertuigen: primair uit de live voorraad-feed, dezelfde bron als de
+    // /voorraad pagina's zelf (fetch-voorraad), zodat de sitemap altijd
+    // exact de zichtbare voertuigpagina's bevat.
+    let feedIds: string[] = [];
+    try {
+      const feedRes = await fetch(
+        "https://svl.autodealers.nl/occasions.aspx?did=91347&format=xml",
+        {
+          headers: {
+            "User-Agent":
+              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "nl-NL,nl;q=0.9,en;q=0.8",
+          },
+        }
+      );
+      if (feedRes.ok) {
+        const feedHtml = await feedRes.text();
+        feedIds = [...new Set(
+          [...feedHtml.matchAll(/data-aid="([^"]+)"/g)].map((m) => m[1]).filter(Boolean)
+        )];
+      }
+    } catch (_e) {
+      // feed niet bereikbaar — val hieronder terug op de database
+    }
+
+    // Fallback: vehicles-tabel (use feed_id as URL id matches /voorraad/:id)
+    const { data: vehicles } = feedIds.length
+      ? { data: [] as { feed_id: string; updated_at: string | null }[] }
+      : await supabase
+          .from("vehicles")
+          .select("feed_id, updated_at, status")
+          .in("status", ["te_koop", "gereserveerd", "consignatie"])
+          .not("feed_id", "is", null);
 
     const urls: string[] = [];
 
@@ -68,6 +96,12 @@ serve(async (req) => {
       const lastmod = p.created_at ? new Date(p.created_at).toISOString().split("T")[0] : "";
       urls.push(
         `<url><loc>${BASE}/blog/${xmlEscape(p.slug)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}<changefreq>monthly</changefreq><priority>0.6</priority></url>`
+      );
+    }
+
+    for (const fid of feedIds) {
+      urls.push(
+        `<url><loc>${BASE}/voorraad/${xmlEscape(fid)}</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`
       );
     }
 

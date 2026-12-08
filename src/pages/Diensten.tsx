@@ -105,6 +105,7 @@ export default function Diensten() {
           name="description"
           content="Occasions, detailing, financiering, onderhoud, customizing en consignatie. Ontdek het complete aanbod van Platin Automotive in Roelofarendsveen."
         />
+        <link rel="canonical" href="https://platinautomotive.nl/diensten" />
       </Helmet>
       <Navbar />
 

@@ -59,7 +59,9 @@ const VoorraadDetailPage = () => {
   }, [vehicle?.kenteken]);
 
   const isSold = vehicle?.dbStatus === "verkocht";
-  const photoUrls = (vehicle?.fotos ?? []).map((u) => getVoertuigFotoUrl(u, isSold));
+  const photoUrls = (vehicle?.fotos ?? []).map((u) => getVoertuigFotoUrl(u, isSold, 1280));
+  // Kleine varianten voor de thumbnail-strip: zelfde foto's, fractie van de bytes.
+  const thumbUrls = (vehicle?.fotos ?? []).map((u) => getVoertuigFotoUrl(u, isSold, 160));
 
   const navigateLightbox = useCallback(
     (dir: number) => {
@@ -79,7 +81,7 @@ const VoorraadDetailPage = () => {
     ? `${vehicle.merk} ${vehicle.model} ${vehicle.bouwjaar || ""} | Platin Automotive`
     : "Voertuig | Platin Automotive";
   const metaDesc = vehicle
-    ? `${vehicle.merk} ${vehicle.model}, bouwjaar ${vehicle.bouwjaar || ""}, ${Number(vehicle.kilometerstand || 0).toLocaleString("nl-NL")} km. Te koop bij Platin Automotive.`
+    ? `${vehicle.merk} ${vehicle.model}, bouwjaar ${vehicle.bouwjaar || ""}, ${Number(vehicle.kilometerstand || 0).toLocaleString("nl-NL")} km${vehicle.prijs > 0 ? `, ${fmt.format(vehicle.prijs)}` : ""}. Te koop bij Platin Automotive in Roelofarendsveen.`
     : "";
 
   const displayKenteken = vehicle?.kenteken_detail || vehicle?.kenteken || "";
@@ -155,7 +157,7 @@ const VoorraadDetailPage = () => {
     );
   }
 
-  const mainPhoto = photoUrls[selectedPhoto] ?? getVoertuigFotoUrl(vehicle.afbeelding, isSold) ?? "/placeholder.svg";
+  const mainPhoto = photoUrls[selectedPhoto] ?? getVoertuigFotoUrl(vehicle.afbeelding, isSold, 1280) ?? "/placeholder.svg";
 
   return (
     <div className="min-h-screen bg-background">
@@ -234,7 +236,7 @@ const VoorraadDetailPage = () => {
               {/* Thumbnails */}
               {photoUrls.length > 1 && (
                 <div className="flex gap-1.5 lg:gap-2 mt-2 lg:mt-3 overflow-x-auto pb-2">
-                  {photoUrls.slice(0, 20).map((url, i) => (
+                  {thumbUrls.slice(0, 20).map((url, i) => (
                     <button
                       key={i}
                       onClick={() => { setSlideDirection(i > selectedPhoto ? 1 : -1); setSelectedPhoto(i); }}
@@ -251,9 +253,10 @@ const VoorraadDetailPage = () => {
               {/* MOBILE ONLY — Price & key info directly after photos */}
               <div className="lg:hidden mt-5 space-y-4">
                 <div>
-                  <h1 className="text-2xl font-display font-bold text-foreground tracking-tight leading-tight">
+                  {/* Geen tweede h1: de pagina-h1 staat in de desktop-sidebar */}
+                  <p className="text-2xl font-display font-bold text-foreground tracking-tight leading-tight">
                     {vehicle.merk} {vehicle.model}
-                  </h1>
+                  </p>
                   {vehicle.type && (
                     <p className="text-[10px] text-muted-foreground tracking-wide uppercase mt-1">{vehicle.type}</p>
                   )}

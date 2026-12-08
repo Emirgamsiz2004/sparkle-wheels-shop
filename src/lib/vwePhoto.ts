@@ -9,7 +9,8 @@
  */
 export function getVoertuigFotoUrl(
   fotoUrl: string | undefined | null,
-  isVerkocht: boolean
+  isVerkocht: boolean,
+  width?: number
 ): string {
   if (!fotoUrl) return "";
   try {
@@ -24,6 +25,11 @@ export function getVoertuigFotoUrl(
       // alleen wanneer er al andere params zijn, zodat we de URL niet onnodig wijzigen.
       u.searchParams.set("templateid", "");
       u.searchParams.set("overlay", "");
+    }
+    // VWE CDN schaalt server-side via de w-parameter; vraag nooit meer pixels
+    // op dan de weergave nodig heeft (thumbnails: 160, kaarten: 640, groot: 1280).
+    if (width) {
+      u.searchParams.set("w", String(width));
     }
     return u.toString();
   } catch {
