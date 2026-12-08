@@ -99,8 +99,11 @@ const AutoDetailing = () => {
               Diensten
             </p>
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-display font-bold text-foreground tracking-tight">
-              Auto Detailing Roelofarendsveen | Professioneel Poetsen &amp; Polijsten
+              Auto detailing in Roelofarendsveen
             </h1>
+            <p className="mt-3 text-sm md:text-base font-body font-light text-muted-foreground max-w-xl">
+              Professioneel poetsen, polijsten en keramische coating — met vaste vanaf-prijzen.
+            </p>
           </motion.div>
         </div>
       </section>
@@ -222,65 +225,7 @@ const AutoDetailing = () => {
         </div>
       </section>
 
-      {/* Wat kost een detailing */}
-      <section className="py-12 md:py-28 bg-card">
-        <div className="container mx-auto px-6 lg:px-16 max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tight mb-6">
-              Wat kost een detailing bij Platin Automotive?
-            </h2>
-            <div className="space-y-4 text-muted-foreground font-body font-light leading-relaxed text-base md:text-lg">
-              <p>De prijs hangt af van het voertuig en het pakket.</p>
-              <p>Neem contact op voor een vrijblijvende prijsopgave op maat. Wij denken altijd eerlijk met je mee.</p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Maak een afspraak voor detailing */}
-      <section className="py-12 md:py-28 bg-background">
-        <div className="container mx-auto px-6 lg:px-16 max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tight mb-6">
-              Maak een afspraak voor detailing
-            </h2>
-            <div className="space-y-4 text-muted-foreground font-body font-light leading-relaxed text-base md:text-lg">
-              <p>Bel of WhatsApp 071-781 25 25 of boek direct online via onze website.</p>
-              <p>Wij zijn gevestigd op Cilinderweg 99 in Roelofarendsveen, goed bereikbaar vanuit de hele regio.</p>
-            </div>
-            <div className="flex flex-wrap gap-4 pt-6">
-              <a
-                href="tel:+31717812525"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-md font-body font-medium hover:bg-primary/90 transition-colors"
-              >
-                <Phone className="w-4 h-4" />
-                Bel 071-781 25 25
-              </a>
-              <a
-                href="https://wa.me/31620686868?text=Hallo%2C%20ik%20wil%20graag%20informatie%20over%20auto%20detailing."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 border border-border text-foreground rounded-md font-body font-medium hover:border-foreground/30 transition-all"
-              >
-                <MessageCircle className="w-4 h-4 text-green-500" />
-                WhatsApp
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Afspraak + Quick contact */}
+      {/* Lange leestekst — inklapbaar */}
       <ServiceSEOContent
         sections={[
           {
@@ -392,7 +337,7 @@ const AutoDetailing = () => {
 
               <div className="space-y-4 mb-8">
                 <a
-                  href="tel:+31620686868"
+                  href="tel:+31717812525"
                   className="group flex items-center gap-4 p-4 border border-border hover:border-foreground/30 transition-all duration-300"
                 >
                   <Phone className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" />

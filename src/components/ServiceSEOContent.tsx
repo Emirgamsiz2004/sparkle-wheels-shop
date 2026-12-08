@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, Plus } from "lucide-react";
 
 export type SEOSection = {
   heading: string;
@@ -16,67 +16,55 @@ interface ServiceSEOContentProps {
 }
 
 /**
- * Long-form SEO content block for service pages.
+ * Long-form content block for service pages.
  *
- * Editorial two-column layout:
- *   - Left rail: zero-padded section index + short heading
- *   - Right column: body copy and bullets
- * Sections are separated by thin hairlines and share a single
- * continuous background — tight, scannable, magazine-like.
+ * Elke sectie is een inklapbare rij (native <details>): de volledige tekst
+ * blijft in de pagina staan, maar bezoekers zien een rustige, scanbare
+ * lijst in plaats van een muur van tekst.
  */
 const ServiceSEOContent = ({ eyebrow, intro, sections }: ServiceSEOContentProps) => {
   return (
-    <section className="py-20 md:py-32 bg-background border-t border-border">
-      <div className="container mx-auto px-6 lg:px-16 max-w-6xl">
-        {(eyebrow || intro) && (
-          <motion.header
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mb-16 md:mb-24 max-w-3xl"
-          >
-            {eyebrow && (
-              <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-4">
-                {eyebrow}
-              </p>
-            )}
-            {intro && (
-              <p className="text-lg md:text-xl text-foreground/80 font-body font-light leading-relaxed">
-                {intro}
-              </p>
-            )}
-          </motion.header>
-        )}
+    <section className="py-16 md:py-24 bg-background border-t border-border">
+      <div className="container mx-auto px-6 lg:px-16 max-w-4xl">
+        <motion.header
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-10 md:mb-14"
+        >
+          <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">
+            {eyebrow || "Goed om te weten"}
+          </p>
+          <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground tracking-tight">
+            Meer over deze dienst
+          </h2>
+          {intro && (
+            <p className="mt-4 text-base md:text-lg text-muted-foreground font-body font-light leading-relaxed max-w-2xl">
+              {intro}
+            </p>
+          )}
+        </motion.header>
 
-        <div className="divide-y divide-border/60">
+        <div className="border-t border-border">
           {sections.map((section, idx) => (
-            <motion.article
-              key={section.heading}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5 }}
-              className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-10 md:py-14 first:pt-0 last:pb-0"
-            >
-              {/* Left rail — number + heading */}
-              <div className="md:col-span-5 lg:col-span-4">
-                <div className="flex items-baseline gap-4">
+            <details key={section.heading} className="group border-b border-border">
+              <summary className="flex items-center justify-between gap-6 py-5 md:py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none">
+                <span className="flex items-baseline gap-4 min-w-0">
                   <span className="text-[10px] tracking-[0.3em] uppercase font-body font-medium text-muted-foreground tabular-nums shrink-0">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground tracking-tight leading-snug">
+                  <span className="text-base md:text-lg font-display font-semibold text-foreground tracking-tight leading-snug">
                     {section.heading}
-                  </h2>
-                </div>
-              </div>
-
-              {/* Right column — copy */}
-              <div className="md:col-span-7 lg:col-span-8 md:pl-6 md:border-l md:border-border/60">
+                  </span>
+                </span>
+                <Plus className="w-4 h-4 text-muted-foreground shrink-0 transition-transform duration-300 group-open:rotate-45" />
+              </summary>
+              <div className="pb-6 md:pb-8 md:pl-10">
                 {section.paragraphs?.map((p, i) => (
                   <p
                     key={i}
-                    className="text-muted-foreground font-body font-light leading-relaxed text-base md:text-[17px] mb-4 last:mb-0"
+                    className="text-muted-foreground font-body font-light leading-relaxed text-sm md:text-base mb-4 last:mb-0"
                   >
                     {p}
                   </p>
@@ -87,16 +75,16 @@ const ServiceSEOContent = ({ eyebrow, intro, sections }: ServiceSEOContentProps)
                     {section.bullets.map((b) => (
                       <li
                         key={b}
-                        className="flex items-start gap-3 text-muted-foreground font-body font-light text-base md:text-[17px]"
+                        className="flex items-start gap-3 text-muted-foreground font-body font-light text-sm md:text-base"
                       >
-                        <CheckCircle className="w-4 h-4 text-primary mt-1 shrink-0" />
+                        <CheckCircle className="w-4 h-4 text-foreground/60 mt-1 shrink-0" />
                         <span>{b}</span>
                       </li>
                     ))}
                   </ul>
                 )}
               </div>
-            </motion.article>
+            </details>
           ))}
         </div>
       </div>
