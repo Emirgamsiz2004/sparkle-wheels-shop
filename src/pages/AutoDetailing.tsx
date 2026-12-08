@@ -109,7 +109,7 @@ const AutoDetailing = () => {
       <DetailingConfigurator />
 
       {/* Intro */}
-      <section className="py-16 md:py-28 bg-card">
+      <section className="py-12 md:py-28 bg-card">
         <div className="container mx-auto px-6 lg:px-16">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
             <motion.div
@@ -160,7 +160,7 @@ const AutoDetailing = () => {
       </section>
 
       {/* Diensten overzicht */}
-      <section className="py-16 md:py-28 bg-background">
+      <section className="py-12 md:py-28 bg-background">
         <div className="container mx-auto px-6 lg:px-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -223,7 +223,7 @@ const AutoDetailing = () => {
       </section>
 
       {/* Wat kost een detailing */}
-      <section className="py-16 md:py-28 bg-card">
+      <section className="py-12 md:py-28 bg-card">
         <div className="container mx-auto px-6 lg:px-16 max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -243,7 +243,7 @@ const AutoDetailing = () => {
       </section>
 
       {/* Maak een afspraak voor detailing */}
-      <section className="py-16 md:py-28 bg-background">
+      <section className="py-12 md:py-28 bg-background">
         <div className="container mx-auto px-6 lg:px-16 max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -349,7 +349,7 @@ const AutoDetailing = () => {
       />
 
       {/* Afspraak + Quick contact */}
-      <section id="afspraak" className="py-16 md:py-28 bg-card">
+      <section id="afspraak" className="py-12 md:py-28 bg-card">
         <div className="container mx-auto px-6 lg:px-16">
           <div className="grid lg:grid-cols-2 gap-px bg-border">
             {/* Afspraak formulier */}
