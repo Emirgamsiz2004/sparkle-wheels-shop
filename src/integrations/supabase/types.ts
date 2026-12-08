@@ -50,6 +50,7 @@ export type Database = {
           voertuig_model: string | null
           voertuig_vin: string | null
         }
+        ComputedFields: never
         Insert: {
           aanbetalingsbedrag?: number
           betaald_op?: string | null
@@ -142,6 +143,7 @@ export type Database = {
           vehicle_id: string
           volgorde: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deadline?: string | null
@@ -174,6 +176,7 @@ export type Database = {
           updated_at: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -222,7 +225,7 @@ export type Database = {
           moneybird_invoice_url: string | null
           notities: string | null
           onderwerp: string | null
-          prijs_regels: Json
+          prijs_regels: NonNullable<Json>
           status: string
           totaal_prijs_cent: number | null
           type: string
@@ -234,6 +237,7 @@ export type Database = {
           voorkeursdatum: string | null
           werkzaamheden_omschrijving: string | null
         }
+        ComputedFields: never
         Insert: {
           aanvraag_omschrijving?: string | null
           aanvrager_achternaam?: string | null
@@ -265,7 +269,7 @@ export type Database = {
           moneybird_invoice_url?: string | null
           notities?: string | null
           onderwerp?: string | null
-          prijs_regels?: Json
+          prijs_regels?: NonNullable<Json>
           status?: string
           totaal_prijs_cent?: number | null
           type: string
@@ -308,7 +312,7 @@ export type Database = {
           moneybird_invoice_url?: string | null
           notities?: string | null
           onderwerp?: string | null
-          prijs_regels?: Json
+          prijs_regels?: NonNullable<Json>
           status?: string
           totaal_prijs_cent?: number | null
           type?: string
@@ -373,6 +377,7 @@ export type Database = {
           transmissie: string | null
           vraagprijs: number | null
         }
+        ComputedFields: never
         Insert: {
           afbeelding_url?: string | null
           ai_analyse?: Json | null
@@ -475,6 +480,7 @@ export type Database = {
           transmissie: string[] | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           actief?: boolean | null
           bouwjaar_tot?: number | null
@@ -530,6 +536,7 @@ export type Database = {
           type: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -567,6 +574,7 @@ export type Database = {
           slug: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           car_id?: string | null
           content?: string | null
@@ -623,6 +631,7 @@ export type Database = {
           totaal_prijs: number
           voertuig_type: string
         }
+        ComputedFields: never
         Insert: {
           aangemaakt_op?: string
           datum: string
@@ -685,6 +694,7 @@ export type Database = {
           telefoon: string
           transmissie: string | null
         }
+        ComputedFields: never
         Insert: {
           apk_geldig?: boolean | null
           bouwjaar: string
@@ -771,6 +781,7 @@ export type Database = {
           voertuig_vin: string | null
           vraagprijs: number
         }
+        ComputedFields: never
         Insert: {
           aangepast_commissie_percentage?: number | null
           advertentiekosten?: number | null
@@ -857,6 +868,7 @@ export type Database = {
           status: string
           telefoon: string | null
         }
+        ComputedFields: never
         Insert: {
           bericht: string
           created_at?: string
@@ -902,6 +914,7 @@ export type Database = {
           voornaam: string
           woonplaats: string | null
         }
+        ComputedFields: never
         Insert: {
           achternaam: string
           adres?: string | null
@@ -991,6 +1004,7 @@ export type Database = {
           vwe_nieuwprijs: number | null
           vwe_verkoopwaarde: number | null
         }
+        ComputedFields: never
         Insert: {
           aantal_eigenaren?: string | null
           aantal_vergelijkbaar?: number | null
@@ -1081,6 +1095,7 @@ export type Database = {
           updated_at: string
           volgorde: number
         }
+        ComputedFields: never
         Insert: {
           actief?: boolean
           categorie?: string
@@ -1119,6 +1134,7 @@ export type Database = {
           test_drive_id: string | null
           vehicle_id: string | null
         }
+        ComputedFields: never
         Insert: {
           consignatie_overeenkomst_id?: string | null
           created_at?: string
@@ -1179,6 +1195,7 @@ export type Database = {
           voltooid: boolean | null
           voltooid_op: string | null
         }
+        ComputedFields: never
         Insert: {
           document_id?: string | null
           id?: string
@@ -1225,6 +1242,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -1257,6 +1275,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -1286,6 +1305,7 @@ export type Database = {
           template_key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           html_body?: string
@@ -1312,6 +1332,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1346,6 +1367,7 @@ export type Database = {
           verkoop_datum: string
           verkoopprijs: number
         }
+        ComputedFields: never
         Insert: {
           bouwjaar?: number | null
           brandstof?: string | null
@@ -1405,6 +1427,7 @@ export type Database = {
           user_id: string | null
           vraagprijs: number | null
         }
+        ComputedFields: never
         Insert: {
           bouwjaar?: number
           brandstof?: string | null
@@ -1479,6 +1502,7 @@ export type Database = {
           verkoper_telefoon: string
           verkoper_woonplaats: string
         }
+        ComputedFields: never
         Insert: {
           bouwjaar?: number | null
           chassisnummer?: string | null
@@ -1562,6 +1586,7 @@ export type Database = {
           telefoon: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bouwjaar?: string | null
           created_at?: string
@@ -1616,6 +1641,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           actief?: boolean
           bedrag?: number
@@ -1663,6 +1689,7 @@ export type Database = {
           moneybird_contact_ids: string[]
           naam: string
         }
+        ComputedFields: never
         Insert: {
           aangemaakt_op?: string
           id?: string
@@ -1686,6 +1713,7 @@ export type Database = {
           nieuwe_status: string | null
           oude_status: string | null
         }
+        ComputedFields: never
         Insert: {
           beschrijving: string
           created_at?: string
@@ -1719,7 +1747,7 @@ export type Database = {
           customer_id: string
           id: string
           laatste_activiteit: string | null
-          notities_log: Json
+          notities_log: NonNullable<Json>
           status: string
           updated_at: string
           vehicle_id: string | null
@@ -1727,13 +1755,14 @@ export type Database = {
           volgende_actie: string | null
           volgende_actie_datum: string | null
         }
+        ComputedFields: never
         Insert: {
           bron?: string
           created_at?: string
           customer_id: string
           id?: string
           laatste_activiteit?: string | null
-          notities_log?: Json
+          notities_log?: NonNullable<Json>
           status?: string
           updated_at?: string
           vehicle_id?: string | null
@@ -1747,7 +1776,7 @@ export type Database = {
           customer_id?: string
           id?: string
           laatste_activiteit?: string | null
-          notities_log?: Json
+          notities_log?: NonNullable<Json>
           status?: string
           updated_at?: string
           vehicle_id?: string | null
@@ -1781,6 +1810,7 @@ export type Database = {
           processed: boolean | null
           processed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
@@ -1808,6 +1838,7 @@ export type Database = {
           notification_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_enabled?: boolean
@@ -1841,6 +1872,7 @@ export type Database = {
           user_id: string
           vehicle_id: string | null
         }
+        ComputedFields: never
         Insert: {
           appointment_id?: string | null
           created_at?: string
@@ -1915,6 +1947,7 @@ export type Database = {
           test_drive_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actie?: string
           created_at?: string
@@ -1947,6 +1980,7 @@ export type Database = {
           signature_url: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -1973,6 +2007,7 @@ export type Database = {
           notification_type: string
           vehicle_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entity_id?: string | null
@@ -2009,6 +2044,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -2041,6 +2077,7 @@ export type Database = {
           telefoon: string
           voornaam: string
         }
+        ComputedFields: never
         Insert: {
           achternaam: string
           adres?: string | null
@@ -2105,6 +2142,7 @@ export type Database = {
           voertuig_merk: string | null
           voertuig_model: string | null
         }
+        ComputedFields: never
         Insert: {
           begeleidende_medewerker?: string | null
           created_at?: string
@@ -2199,6 +2237,7 @@ export type Database = {
           user_id: string
           vehicle_id: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -2250,6 +2289,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -2271,6 +2311,7 @@ export type Database = {
           metadata: Json | null
           vehicle_id: string
         }
+        ComputedFields: never
         Insert: {
           actie_type: string
           beschrijving: string
@@ -2314,6 +2355,7 @@ export type Database = {
           moneybird_synced_at: string | null
           vehicle_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           btw_percentage?: number | null
@@ -2370,6 +2412,7 @@ export type Database = {
           type: string | null
           vehicle_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_path: string
@@ -2417,6 +2460,7 @@ export type Database = {
           vehicle_id: string
           volgorde: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_path: string
@@ -2454,7 +2498,7 @@ export type Database = {
           aanbetalingsbedrag: number | null
           afleverdatum: string | null
           betaalwijze: string
-          betaalwijze_details: Json
+          betaalwijze_details: NonNullable<Json>
           contant_bedrag: number | null
           created_at: string
           customer_id: string | null
@@ -2482,13 +2526,14 @@ export type Database = {
           wizard_stap: number
           wwft_bevestigd: boolean
         }
+        ComputedFields: never
         Insert: {
           aanbetaling_actief?: boolean
           aanbetaling_datum?: string | null
           aanbetalingsbedrag?: number | null
           afleverdatum?: string | null
           betaalwijze?: string
-          betaalwijze_details?: Json
+          betaalwijze_details?: NonNullable<Json>
           contant_bedrag?: number | null
           created_at?: string
           customer_id?: string | null
@@ -2522,7 +2567,7 @@ export type Database = {
           aanbetalingsbedrag?: number | null
           afleverdatum?: string | null
           betaalwijze?: string
-          betaalwijze_details?: Json
+          betaalwijze_details?: NonNullable<Json>
           contant_bedrag?: number | null
           created_at?: string
           customer_id?: string | null
@@ -2578,6 +2623,7 @@ export type Database = {
           voltooid: boolean
           voltooid_op: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deadline?: string | null
@@ -2672,6 +2718,7 @@ export type Database = {
           verkoopprijs: number | null
           verwijderingsbijdrage: number | null
         }
+        ComputedFields: never
         Insert: {
           aanbetalingsbedrag?: number | null
           aflever_datum?: string | null
@@ -2823,6 +2870,7 @@ export type Database = {
           type: string | null
           verkoop_id: string | null
         }
+        ComputedFields: never
         Insert: {
           aangemaakt_op?: string | null
           id?: string
@@ -2966,6 +3014,7 @@ export type Database = {
           wizard_stap: number | null
           wizard_status: string | null
         }
+        ComputedFields: never
         Insert: {
           aanbetaling_bankrekening?: string | null
           aanbetaling_bedrag?: number | null
@@ -3237,6 +3286,7 @@ export type Database = {
           type: string | null
           vehicle_id: string | null
         }
+        ComputedFields: never
         Insert: {
           datum_tijd?: string | null
           eind_datum_tijd?: string | null
@@ -3273,7 +3323,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
