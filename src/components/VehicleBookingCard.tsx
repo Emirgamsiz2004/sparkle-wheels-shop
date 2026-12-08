@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Calendar as CalIcon, Check } from "lucide-react";
-import { format, addDays, isBefore, startOfDay, isSameDay } from "date-fns";
+import { format, addDays, isBefore, startOfDay } from "date-fns";
 import { nl } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import MobileBookingSheet from "./MobileBookingSheet";
 import { sendLeadToAutoRM } from "@/lib/autorm";
 import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
 
 interface Props {
   feedId: string;
@@ -142,11 +143,11 @@ const VehicleBookingCard = ({ feedId, merk, model, kenteken }: Props) => {
     }
   };
 
-  // Calendar generation: next 30 days, no Sundays, no past
-  const days = useMemo(() => {
-    const today = startOfDay(new Date());
-    return Array.from({ length: 35 }, (_, i) => addDays(today, i)).filter((d) => d.getDay() !== 0);
-  }, []);
+  // Boekbaar: komende 35 dagen, geen zondagen, niet in het verleden
+  const isDayDisabled = (d: Date) =>
+    d.getDay() === 0 ||
+    isBefore(d, startOfDay(new Date())) ||
+    isBefore(addDays(startOfDay(new Date()), 34), d);
 
   const slideVariants = {
     enter: (dir: number) => ({ x: dir > 0 ? 60 : -60, opacity: 0 }),
@@ -175,26 +176,15 @@ const VehicleBookingCard = ({ feedId, merk, model, kenteken }: Props) => {
               <span className="text-[10px] font-body font-semibold tracking-[0.15em] uppercase text-foreground/80 px-2 py-0.5 border border-border rounded">{typeLabel}</span>
             </div>
             <p className="text-[11px] font-body text-muted-foreground mt-3">Kies een datum</p>
-            <div className="mt-2 flex-1 overflow-y-auto scrollbar-hide">
-              <div className="grid grid-cols-5 gap-1.5">
-                {days.slice(0, 25).map((d) => {
-                  const sel = date && isSameDay(d, date);
-                  return (
-                    <Button
-                      key={d.toISOString()}
-                      onClick={() => { setDate(d); goTo(2); }}
-                      className={`h-auto rounded-none flex flex-col items-center py-2 border transition-colors ${
-                        sel ? "border-foreground bg-foreground text-background" : "border-border hover:border-foreground/30 text-foreground"
-                      }`}
-                      style={{ borderRadius: 0 }}
-                    >
-                      <span className="text-[9px] uppercase tracking-wide opacity-70">{format(d, "EEE", { locale: nl })}</span>
-                      <span className="text-sm font-display font-semibold leading-tight">{format(d, "d")}</span>
-                      <span className="text-[9px] uppercase opacity-60">{format(d, "MMM", { locale: nl })}</span>
-                    </Button>
-                  );
-                })}
-              </div>
+            <div className="mt-2 flex-1 flex items-start justify-center">
+              <Calendar
+                mode="single"
+                selected={date ?? undefined}
+                onSelect={(d) => { if (d) { setDate(d); goTo(2); } }}
+                disabled={isDayDisabled}
+                locale={nl}
+                weekStartsOn={1}
+              />
             </div>
           </motion.div>
         )}

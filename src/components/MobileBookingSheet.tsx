@@ -4,7 +4,8 @@ import { motion, AnimatePresence, type PanInfo } from "framer-motion";
 import {
   X, ArrowLeft, Eye, Car, Sparkles, Wrench, MessageSquare, Check, Search, Calendar as CalIcon,
 } from "lucide-react";
-import { format, addDays, startOfDay, isSameDay } from "date-fns";
+import { format, addDays, isBefore, startOfDay } from "date-fns";
+import { Calendar } from "@/components/ui/calendar";
 import { nl } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { sendLeadToAutoRM } from "@/lib/autorm";
@@ -144,10 +145,11 @@ const MobileBookingSheet = ({ open, onClose, preselected = null }: Props) => {
     );
   }, [vehicles, vehicleSearch]);
 
-  const next30Days = useMemo(() => {
-    const today = startOfDay(new Date());
-    return Array.from({ length: 35 }, (_, i) => addDays(today, i)).filter((d) => d.getDay() !== 0);
-  }, []);
+  // Boekbaar: komende 35 dagen, geen zondagen, niet in het verleden
+  const isDayDisabled = (d: Date) =>
+    d.getDay() === 0 ||
+    isBefore(d, startOfDay(new Date())) ||
+    isBefore(addDays(startOfDay(new Date()), 34), d);
 
   const pickType = (t: AppType) => {
     setType(t);
@@ -429,23 +431,23 @@ const MobileBookingSheet = ({ open, onClose, preselected = null }: Props) => {
             {renderHeader(sv ? `${sv.merk} ${sv.model}` : TYPE_LABELS[type])}
             <div className="px-5 pb-5">
               <p className={labelCls}>Kies een datum</p>
-              <div className="grid grid-cols-5 gap-1.5 max-h-[55vh] overflow-y-auto pr-1">
-                {next30Days.slice(0, 25).map((d) => {
-                  const sel = date && isSameDay(d, date);
-                  return (
-                    <button
-                      key={d.toISOString()}
-                      onClick={() => { setDate(d); setStep(3); }}
-                      className={`flex flex-col items-center py-2 rounded-[8px] border transition-colors ${
-                        sel ? "border-white bg-white text-black" : "border-white/10 hover:border-white/30 text-white"
-                      }`}
-                    >
-                      <span className="text-[9px] uppercase tracking-wide opacity-70">{format(d, "EEE", { locale: nl })}</span>
-                      <span className="text-sm font-semibold leading-tight">{format(d, "d")}</span>
-                      <span className="text-[9px] uppercase opacity-60">{format(d, "MMM", { locale: nl })}</span>
-                    </button>
-                  );
-                })}
+              <div className="flex justify-center">
+                <Calendar
+                  mode="single"
+                  selected={date ?? undefined}
+                  onSelect={(d) => { if (d) { setDate(d); setStep(3); } }}
+                  disabled={isDayDisabled}
+                  locale={nl}
+                  weekStartsOn={1}
+                  classNames={{
+                    day: "h-9 w-9 p-0 font-normal rounded-[8px] border border-transparent text-white hover:bg-white/[0.08] hover:border-white/30 transition-colors inline-flex items-center justify-center text-sm",
+                    day_selected: "bg-white text-black border-white hover:bg-white hover:text-black",
+                    day_disabled: "text-white/25 hover:bg-transparent hover:border-transparent",
+                    head_cell: "text-white/50 w-9 font-normal text-[0.8rem]",
+                    caption_label: "text-sm font-medium text-white",
+                    nav_button: "h-7 w-7 bg-transparent p-0 text-white/60 hover:text-white rounded-[8px] border border-white/10 inline-flex items-center justify-center",
+                  }}
+                />
               </div>
             </div>
           </>
