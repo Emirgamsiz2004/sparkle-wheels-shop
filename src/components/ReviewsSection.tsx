@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import ReviewAvatar from "@/components/ReviewAvatar";
 import { Star, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -221,14 +222,7 @@ export default function ReviewsSection() {
                 className="w-[280px] shrink-0 border border-border bg-card p-6 flex flex-col justify-between transition-colors duration-300 hover:border-primary/30"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <img
-                    src={review.profile_photo_url}
-                    alt={review.author_name}
-                    className="w-8 h-8 rounded-full object-cover shrink-0"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(review.author_name)}&background=2a2018&color=c4a882&size=32&bold=true`;
-                    }}
-                  />
+                  <ReviewAvatar name={review.author_name} photoUrl={review.profile_photo_url} />
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-body font-medium text-foreground truncate">{review.author_name}</p>
                     <div className="flex gap-0.5">{renderStars(review.rating)}</div>

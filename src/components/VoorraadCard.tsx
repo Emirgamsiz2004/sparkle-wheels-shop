@@ -55,7 +55,7 @@ const VoorraadCard = ({ voertuig, index }: Props) => {
         <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
           {voertuig.afbeelding ? (
             <img
-              src={getVoertuigFotoUrl(voertuig.afbeelding, isSold)}
+              src={getVoertuigFotoUrl(voertuig.afbeelding, isSold, 640)}
               alt={title}
               loading="lazy"
               className="w-full h-full object-cover transition-transform duration-500"
