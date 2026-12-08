@@ -27,7 +27,7 @@ const pillars = [
 
 const HomeAboutSection = () => {
   return (
-    <section className="py-20 md:py-28 bg-card border-t border-border">
+    <section className="py-14 md:py-28 bg-card border-t border-border">
       <div className="container mx-auto px-6 lg:px-16">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left — narrative */}

@@ -18,7 +18,7 @@ const InventorySection = () => {
     ?.sort((a, b) => b.prijs - a.prijs);
 
   return (
-    <section id="voorraad" className="py-16 md:py-28 lg:py-36 bg-card">
+    <section id="voorraad" className="py-12 md:py-28 lg:py-36 bg-card">
       <div className="mx-auto px-5 md:px-[90px] max-w-[1920px]">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
