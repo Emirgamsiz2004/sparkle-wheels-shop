@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 export interface VoorraadVoertuig {
@@ -58,12 +58,9 @@ async function fetchVoorraad(): Promise<VoorraadVoertuig[]> {
 }
 
 async function fetchVoorraadDetail(id: string): Promise<VoorraadVoertuigDetail> {
-  const { data, error } = await supabase.functions.invoke("fetch-voorraad", {
-    body: {},
-    headers: {},
-  });
-
-  // We need to pass the id as a query param - use direct fetch
+  // Eén rechtstreekse call met het id als query-param. (Voorheen stond hier
+  // ook nog een losse invoke die de hele lijst ophaalde en weggooide —
+  // dat verdubbelde de laadtijd van elke voertuigpagina.)
   const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
   const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
   const res = await fetch(
@@ -95,11 +92,38 @@ export function useVoorraadFeed() {
 }
 
 export function useVoorraadDetail(id: string | undefined) {
+  const queryClient = useQueryClient();
   return useQuery({
     queryKey: ["voorraad-detail", id],
     queryFn: () => fetchVoorraadDetail(id!),
     enabled: !!id,
     staleTime: 5 * 60 * 1000,
     retry: 2,
+    // Toon direct wat we al weten uit de voorraadlijst (titel, prijs,
+    // hoofdfoto); de volledige details vullen daarna in. Zo voelt de
+    // pagina meteen geladen in plaats van seconden op een spinner.
+    placeholderData: () => {
+      if (!id) return undefined;
+      const list = queryClient.getQueryData<VoorraadVoertuig[]>(["voorraad-feed"]);
+      const v = list?.find((x) => x.id === id);
+      if (!v) return undefined;
+      return {
+        ...v,
+        fotos: v.afbeelding ? [v.afbeelding] : [],
+        beschrijving: "",
+        opties: [],
+        bovag_garantie: "",
+        garantie_maanden: "",
+        marktplaats_url: "",
+        aantal_eigenaren: "",
+        btw_marge: "",
+        kenteken_detail: v.kenteken,
+        extra: {
+          topsnelheid: "", verbruik: "", co2: "", energielabel: "", bekleding: "",
+          aandrijving: "", deuren: "", cilinders: "", gewicht: "", tankinhoud: "",
+          apk: "", zitplaatsen: "", acceleratie: "",
+        },
+      } as VoorraadVoertuigDetail;
+    },
   });
 }

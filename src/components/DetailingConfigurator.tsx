@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, MessageCircle, Phone, Lock, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import DetailingBookingDialog from "./DetailingBookingDialog";
 
@@ -506,6 +506,23 @@ const DetailingConfigurator = () => {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const [addons, setAddons] = useState<Set<string>>(new Set());
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [searchParams] = useSearchParams();
+
+  // Kwam de bezoeker via een pakketkaart (bijv. op de homepage)?
+  // Selecteer dat pakket dan direct en scroll ernaartoe, zodat de
+  // keuze niet opnieuw gemaakt hoeft te worden.
+  useEffect(() => {
+    const pakketId = searchParams.get("pakket");
+    if (!pakketId) return;
+    const p = PKGS.find((x) => x.id === pakketId);
+    if (!p) return;
+    setTab(p.tab);
+    setSelectedId(p.id);
+    requestAnimationFrame(() => {
+      document.getElementById("configurator")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const selected = useMemo(() => PKGS.find((p) => p.id === selectedId) || null, [selectedId]);
 

@@ -8,6 +8,7 @@ const pakketten = [
     tag: "Binnen & buiten",
     vanaf: 189,
     duur: "± 3–4 uur",
+    cfgId: "compleet-reiniging",
     groepen: [
       {
         titel: "Exterieur",
@@ -33,6 +34,7 @@ const pakketten = [
     vanaf: 449,
     duur: "± halve dag",
     populair: true,
+    cfgId: "polish-1staps",
     groepen: [
       {
         titel: "Alles van Compleet Reiniging (exterieur)",
@@ -57,6 +59,7 @@ const pakketten = [
     tag: "Lakcorrectie & keramiek",
     vanaf: 1249,
     duur: "± 1,5–2 dagen",
+    cfgId: "polish-coating",
     groepen: [
       {
         titel: "Voorbereiding",
@@ -166,7 +169,7 @@ const DetailingPakkettenSection = () => {
               </div>
 
               <Link
-                to="/diensten/auto-detailing"
+                to={`/diensten/auto-detailing?pakket=${p.cfgId}`}
                 className="group inline-flex items-center justify-center gap-2 w-full bg-foreground text-background px-5 py-3 text-xs font-semibold tracking-[0.15em] uppercase hover:bg-primary hover:text-primary-foreground transition-all duration-300 rounded-lg"
               >
                 Bekijk & boek
