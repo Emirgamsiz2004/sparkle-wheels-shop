@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -85,14 +86,49 @@ const pakketten = [
 ];
 
 const DetailingPakkettenSection = () => {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(1);
+
+  // Mobiel: start gecentreerd op het middelste (meest gekozen) pakket
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el || window.innerWidth >= 768) return;
+    const card = el.children[1] as HTMLElement | undefined;
+    if (card) el.scrollLeft = card.offsetLeft - (el.clientWidth - card.clientWidth) / 2;
+  }, []);
+
+  const scrollToCard = (i: number) => {
+    const el = trackRef.current;
+    const card = el?.children[i] as HTMLElement | undefined;
+    if (!el || !card) return;
+    el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.clientWidth) / 2, behavior: "smooth" });
+  };
+
+  const onTrackScroll = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const center = el.scrollLeft + el.clientWidth / 2;
+    let best = 0;
+    let bestDist = Infinity;
+    Array.from(el.children).forEach((c, i) => {
+      const he = c as HTMLElement;
+      const d = Math.abs(he.offsetLeft + he.clientWidth / 2 - center);
+      if (d < bestDist) {
+        bestDist = d;
+        best = i;
+      }
+    });
+    setActive(best);
+  };
+
   return (
     <section className="py-16 md:py-24 bg-background border-t border-border">
       <div className="mx-auto px-5 md:px-[90px] max-w-[1920px]">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.5 }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14"
         >
           <div>
@@ -119,15 +155,20 @@ const DetailingPakkettenSection = () => {
           </Link>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-5 items-stretch">
+        {/* Mobiel: swipe-carrousel die start op het middelste pakket; desktop: 3 naast elkaar */}
+        <div
+          ref={trackRef}
+          onScroll={onTrackScroll}
+          className="flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-5 px-9 pt-3 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:mx-0 md:px-0 md:pt-0 md:pb-0 items-stretch"
+        >
           {pakketten.map((p, i) => (
             <motion.div
               key={p.naam}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              className={`relative flex flex-col h-full border p-7 bg-card ${
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className={`relative flex flex-col h-full shrink-0 snap-center w-[80vw] max-w-[360px] md:w-auto md:max-w-none md:shrink border p-7 bg-card ${
                 p.populair ? "border-foreground/40" : "border-border"
               }`}
             >
@@ -176,6 +217,20 @@ const DetailingPakkettenSection = () => {
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </motion.div>
+          ))}
+        </div>
+
+        {/* Mobiel: positie-indicator onder de carrousel */}
+        <div className="mt-5 flex justify-center gap-2 md:hidden">
+          {pakketten.map((p, i) => (
+            <button
+              key={p.naam}
+              aria-label={`Ga naar pakket ${i + 1}: ${p.naam}`}
+              onClick={() => scrollToCard(i)}
+              className={`h-1.5 transition-all duration-300 ${
+                i === active ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25"
+              }`}
+            />
           ))}
         </div>
       </div>

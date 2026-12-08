@@ -28,10 +28,10 @@ const FinancieringSection = ({ showCalculator = true }: FinancieringSectionProps
         <div className={`grid gap-10 lg:gap-20 items-center ${showCalculator ? "lg:grid-cols-2" : ""}`}>
           {/* Left — copy */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.5 }}
           >
             <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">
               Financiering & Lease
@@ -92,10 +92,10 @@ const FinancieringSection = ({ showCalculator = true }: FinancieringSectionProps
           {/* Right — partner card */}
           {showCalculator && (
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
               className="bg-background border border-border p-8 md:p-10"
             >
               <div className="flex items-center gap-4 mb-6 pb-6 border-b border-border">

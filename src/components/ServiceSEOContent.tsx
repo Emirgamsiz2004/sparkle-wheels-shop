@@ -30,10 +30,10 @@ const ServiceSEOContent = ({ eyebrow, intro, sections }: ServiceSEOContentProps)
       <div className="container mx-auto px-6 lg:px-16 max-w-6xl">
         {(eyebrow || intro) && (
           <motion.header
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             className="mb-16 md:mb-24 max-w-3xl"
           >
             {eyebrow && (
@@ -53,10 +53,10 @@ const ServiceSEOContent = ({ eyebrow, intro, sections }: ServiceSEOContentProps)
           {sections.map((section, idx) => (
             <motion.article
               key={section.heading}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.5 }}
               className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-10 md:py-14 first:pt-0 last:pb-0"
             >
               {/* Left rail — number + heading */}

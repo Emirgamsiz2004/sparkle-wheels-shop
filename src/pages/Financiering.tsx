@@ -80,9 +80,9 @@ const Financiering = () => {
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-gradient-to-b from-primary/5 to-background">
         <div className="container mx-auto px-6 lg:px-16 max-w-5xl">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             className="text-center"
           >
             <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-4">
@@ -139,10 +139,10 @@ const Financiering = () => {
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-6 lg:px-16 max-w-6xl">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             className="text-center mb-12 md:mb-16"
           >
             <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tight mb-4">
@@ -156,10 +156,10 @@ const Financiering = () => {
           <div className="grid md:grid-cols-3 gap-px bg-border">
             {/* Financial lease */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.5 }}
               className="bg-card p-8 md:p-10"
             >
               <Briefcase className="w-6 h-6 text-foreground mb-5" />
@@ -202,10 +202,10 @@ const Financiering = () => {
 
             {/* Private lease */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
               className="bg-card p-8 md:p-10"
             >
               <User className="w-6 h-6 text-foreground mb-5" />
@@ -246,10 +246,10 @@ const Financiering = () => {
 
             {/* Halal lease */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
               className="bg-card p-8 md:p-10"
             >
               <Moon className="w-6 h-6 text-foreground mb-5" />
@@ -297,10 +297,10 @@ const Financiering = () => {
         <div className="container mx-auto px-6 lg:px-16 max-w-6xl">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.5 }}
             >
               <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">
                 Lease-calculator
@@ -327,10 +327,10 @@ const Financiering = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
               className="bg-card border border-border p-8 md:p-10"
             >
               <div className="space-y-6 mb-7">
@@ -416,10 +416,10 @@ const Financiering = () => {
       <section className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-6 lg:px-16 max-w-6xl">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             className="mb-12"
           >
             <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">
@@ -434,7 +434,7 @@ const Financiering = () => {
             {voordelen.map((v, i) => (
               <motion.div
                 key={v.title}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
@@ -457,10 +457,10 @@ const Financiering = () => {
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-6 lg:px-16 max-w-5xl">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
             <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tight mb-4">
               Hoe werkt het precies?

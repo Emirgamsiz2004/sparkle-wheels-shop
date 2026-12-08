@@ -19,10 +19,10 @@ const RelatedVehicles = ({ currentId }: Props) => {
     <section className="pb-20 lg:pb-28">
       <div className="container mx-auto px-4 lg:px-16 max-w-[1920px]">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
           <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">
             Meer uit voorraad

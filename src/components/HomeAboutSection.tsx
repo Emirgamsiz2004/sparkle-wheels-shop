@@ -32,10 +32,10 @@ const HomeAboutSection = () => {
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left — narrative */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.5 }}
             className="lg:col-span-5 space-y-8"
           >
             <div className="space-y-4">
@@ -75,7 +75,7 @@ const HomeAboutSection = () => {
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: i * 0.1 }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
                   className="group p-6 flex gap-5 items-start bg-background border border-border hover:border-foreground/10 transition-all duration-500"
                 >
                   <Icon

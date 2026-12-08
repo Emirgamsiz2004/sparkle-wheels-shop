@@ -59,9 +59,9 @@ const InEnVerkoop = () => {
         </div>
         <div className="relative z-10 flex flex-col justify-end h-full container mx-auto px-6 lg:px-16 pb-12 md:pb-16">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5 }}
           >
             <Link
               to="/"
@@ -85,10 +85,10 @@ const InEnVerkoop = () => {
         <div className="container mx-auto px-6 lg:px-16">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5 }}
             >
               <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tight mb-6 leading-tight">
                 Betrouwbare occasions
@@ -110,10 +110,10 @@ const InEnVerkoop = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
               className="space-y-4"
             >
               <p className="text-muted-foreground font-body font-light leading-relaxed">
@@ -135,10 +135,10 @@ const InEnVerkoop = () => {
       <section className="py-16 md:py-28 bg-background">
         <div className="container mx-auto px-6 lg:px-16">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5 }}
             className="mb-12 md:mb-16"
           >
             <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">
@@ -153,10 +153,10 @@ const InEnVerkoop = () => {
             {usps.map((usp, i) => (
               <motion.div
                 key={usp.title}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="bg-card p-6 md:p-8 group"
               >
                 <usp.icon className="w-5 h-5 text-muted-foreground group-hover:text-foreground mb-5 transition-colors duration-300" />
@@ -176,10 +176,10 @@ const InEnVerkoop = () => {
       <section className="py-16 md:py-28 bg-card">
         <div className="container mx-auto px-6 lg:px-16">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5 }}
             className="grid lg:grid-cols-2 gap-px bg-border"
           >
             <div className="bg-background p-8 md:p-12 flex flex-col justify-center">

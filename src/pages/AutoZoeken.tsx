@@ -96,7 +96,7 @@ const AutoZoeken = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
         </div>
         <div className="relative z-10 flex flex-col justify-end h-full container mx-auto px-6 lg:px-16 pb-12 md:pb-16">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <Link to="/" className="inline-flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase font-body font-medium text-muted-foreground hover:text-foreground transition-colors mb-8">
               <ArrowRight className="w-3.5 h-3.5 rotate-180" />
               Terug naar home
@@ -111,7 +111,7 @@ const AutoZoeken = () => {
       <section className="py-16 md:py-28 bg-card">
         <div className="container mx-auto px-6 lg:px-16">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
-            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
+            <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
               <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tight mb-6 leading-tight">
                 Op zoek naar
                 <br />
@@ -142,7 +142,7 @@ const AutoZoeken = () => {
               </div>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }} className="bg-background p-6 md:p-10 border border-border">
+            <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }} className="bg-background p-6 md:p-10 border border-border">
               <p className="text-[10px] tracking-[0.3em] uppercase font-body font-medium text-muted-foreground mb-2">Zoekopdracht</p>
               <h3 className="text-xl md:text-2xl font-display font-bold text-foreground mb-2">Wat zoekt u?</h3>
               <p className="text-xs font-body font-light text-muted-foreground leading-relaxed mb-8">
@@ -213,7 +213,7 @@ const AutoZoeken = () => {
       {/* Snel contact */}
       <section className="py-16 md:py-28 bg-background">
         <div className="container mx-auto px-6 lg:px-16 max-w-2xl text-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
+          <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
             <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">Snel contact</p>
             <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground tracking-tight mb-4">Liever direct contact?</h2>
             <p className="text-muted-foreground font-body font-light leading-relaxed mb-8">Bel ons of stuur een WhatsApp berichtje.</p>

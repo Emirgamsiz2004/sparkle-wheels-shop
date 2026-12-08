@@ -12,12 +12,11 @@ import LeaseCalculatorPopover from "@/components/LeaseCalculatorPopover";
 import { berekenLeaseVanaf, isLeaseEligible, formatEuro, LEASE_DEFAULTS } from "@/lib/lease";
 import { getVoertuigFotoUrl } from "@/lib/vwePhoto";
 import napLogo from "@/assets/nap-logo.png";
-import marktplaatsLogo from "@/assets/marktplaats-logo.png";
 import {
   ArrowLeft, Calendar,
   Gauge, Fuel, Settings2, Paintbrush, Car, X, ChevronLeft,
   ChevronRight, Zap, Droplets, Leaf, DoorOpen, Cog, FileCheck,
-  Users, Globe, Wrench, Weight, Cylinder, ExternalLink, Hash, UserCheck, Receipt,
+  Users, Globe, Wrench, Weight, Cylinder, Hash, UserCheck, Receipt,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -103,6 +102,8 @@ const VoorraadDetailPage = () => {
 
   const displayKenteken = vehicle?.kenteken_detail || vehicle?.kenteken || "";
   const formattedKenteken = displayKenteken ? formatKenteken(displayKenteken) : "";
+  // Uitvoeringsnaam uit de feed komt binnen als "M5|KERAMISCH|VOLL" — maak er een rustige regel van
+  const typeLine = vehicle?.type ? vehicle.type.split(/\s*\|\s*/).filter(Boolean).join(" · ") : "";
 
   const specs = vehicle
     ? [
@@ -269,8 +270,8 @@ const VoorraadDetailPage = () => {
                   <p className="text-2xl font-display font-bold text-foreground tracking-tight leading-tight">
                     {vehicle.merk} {vehicle.model}
                   </p>
-                  {vehicle.type && (
-                    <p className="text-[10px] text-muted-foreground tracking-wide uppercase mt-1">{vehicle.type}</p>
+                  {typeLine && (
+                    <p className="text-[10px] text-muted-foreground tracking-wide uppercase mt-1.5 leading-relaxed">{typeLine}</p>
                   )}
                 </div>
 
@@ -279,16 +280,11 @@ const VoorraadDetailPage = () => {
                 </p>
 
                 {isLeaseEligible(vehicle.prijs) && (
-                  <div className="-mt-2 space-y-2">
-                    <p className="text-[15px] font-body text-muted-foreground">
+                  <div className="-mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <p className="text-sm font-body text-muted-foreground">
                       v.a. <span className="text-foreground font-semibold">{formatEuro(berekenLeaseVanaf(vehicle.prijs))}</span> p/m
                     </p>
-                    <div className="flex items-center gap-3">
-                      <LeaseCalculatorPopover prijs={vehicle.prijs} />
-                    </div>
-                    <p className="text-[11px] font-body text-muted-foreground/70 leading-relaxed">
-                      Indicatief maandbedrag, onder voorbehoud van kredietgoedkeuring.
-                    </p>
+                    <LeaseCalculatorPopover prijs={vehicle.prijs} />
                   </div>
                 )}
 
@@ -309,20 +305,7 @@ const VoorraadDetailPage = () => {
                   )}
                 </div>
 
-                <VehicleDetailActions vehicleId={id} merk={vehicle.merk} model={vehicle.model} bouwjaar={vehicle.bouwjaar} kenteken={formattedKenteken} />
-
-                {dbMarktplaatsUrl && (
-                  <a
-                    href={dbMarktplaatsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full py-2.5 text-[10px] font-body text-muted-foreground hover:text-foreground transition-colors duration-300"
-                  >
-                    <img src={marktplaatsLogo} alt="" className="h-4 brightness-0 invert opacity-50" />
-                    <span>Bekijk op Marktplaats</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
+                <VehicleDetailActions vehicleId={id} merk={vehicle.merk} model={vehicle.model} bouwjaar={vehicle.bouwjaar} kenteken={formattedKenteken} marktplaatsUrl={dbMarktplaatsUrl} />
 
               </div>
 
@@ -384,8 +367,8 @@ const VoorraadDetailPage = () => {
                   <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground tracking-tight leading-tight">
                     {vehicle.merk} {vehicle.model}
                   </h1>
-                  {vehicle.type && (
-                    <p className="text-[11px] text-muted-foreground tracking-wide uppercase mt-2">{vehicle.type}</p>
+                  {typeLine && (
+                    <p className="text-[11px] text-muted-foreground tracking-wide uppercase mt-2 leading-relaxed">{typeLine}</p>
                   )}
                   <div className="flex items-center gap-2 text-sm font-body text-muted-foreground mt-3 tracking-wide">
                     <span>{vehicle.bouwjaar}</span>
@@ -405,35 +388,17 @@ const VoorraadDetailPage = () => {
                   </div>
 
                   {isLeaseEligible(vehicle.prijs) && (
-                    <div className="mt-3 space-y-2">
-                      <p className="text-[15px] font-body text-muted-foreground">
+                    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <p className="text-sm font-body text-muted-foreground">
                         v.a. <span className="text-foreground font-semibold">{formatEuro(berekenLeaseVanaf(vehicle.prijs))}</span> p/m
                       </p>
-                      <div>
-                        <LeaseCalculatorPopover prijs={vehicle.prijs} />
-                      </div>
-                      <p className="text-[11px] font-body text-muted-foreground/70 leading-relaxed max-w-sm">
-                        Indicatief maandbedrag, onder voorbehoud van kredietgoedkeuring.
-                      </p>
+                      <LeaseCalculatorPopover prijs={vehicle.prijs} />
                     </div>
                   )}
                 </div>
 
 
-                <VehicleDetailActions vehicleId={id} merk={vehicle.merk} model={vehicle.model} bouwjaar={vehicle.bouwjaar} kenteken={formattedKenteken} />
-
-                {dbMarktplaatsUrl && (
-                  <a
-                    href={dbMarktplaatsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full py-2.5 text-[10px] font-body text-muted-foreground hover:text-foreground transition-colors duration-300"
-                  >
-                    <img src={marktplaatsLogo} alt="" className="h-4 brightness-0 invert opacity-50" />
-                    <span>Bekijk op Marktplaats</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
+                <VehicleDetailActions vehicleId={id} merk={vehicle.merk} model={vehicle.model} bouwjaar={vehicle.bouwjaar} kenteken={formattedKenteken} marktplaatsUrl={dbMarktplaatsUrl} />
 
                 <div className="border-t border-border pt-6 space-y-4">
                   {sidebarFacts.map((fact) => (
