@@ -72,10 +72,10 @@ const services: Service[] = [
 
 const ServiceCard = ({ service, delay }: { service: Service; delay: number }) => (
   <motion.div
-    initial={{ opacity: 0, y: 40 }}
+    initial={{ opacity: 0, y: 16 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    transition={{ duration: 0.6, delay }}
+    transition={{ duration: 0.5, delay }}
     className="group bg-background transition-colors duration-500 hover:bg-card"
   >
     <Link to={service.href} className="block">
@@ -116,10 +116,10 @@ const ServicesSection = () => {
     <section id="diensten" className="py-12 md:py-20 bg-background">
       <div className="mx-auto px-5 md:px-[90px] max-w-[1920px]">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.5 }}
           className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-16"
         >
           <div>

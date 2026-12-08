@@ -39,10 +39,10 @@ const coreServices: CoreService[] = [
 
 const CoreServiceCard = ({ service, delay }: { service: CoreService; delay: number }) => (
   <motion.div
-    initial={{ opacity: 0, y: 30 }}
+    initial={{ opacity: 0, y: 14 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    transition={{ duration: 0.6, delay }}
+    transition={{ duration: 0.5, delay }}
     className="group bg-card hover:bg-background transition-colors duration-500"
   >
     <Link to={service.href} className="block">
@@ -81,10 +81,10 @@ const CoreServicesSection = () => {
     <section id="diensten" className="py-16 md:py-24 bg-background">
       <div className="mx-auto px-5 md:px-[90px] max-w-[1920px]">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.5 }}
           className="mb-10 md:mb-14"
         >
           <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">

@@ -36,9 +36,9 @@ const OverOns = () => {
         </div>
         <div className="relative z-10 flex flex-col justify-end h-full container mx-auto px-6 lg:px-16 pb-16 md:pb-20">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5 }}
           >
             <Link
               to="/"
@@ -67,10 +67,10 @@ const OverOns = () => {
         <div className="container mx-auto px-6 lg:px-16">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: -14 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5 }}
             >
               <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">
                 Ons Verhaal
@@ -94,10 +94,10 @@ const OverOns = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 14 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5 }}
               className="relative"
             >
               <div className="aspect-[4/3] lg:aspect-[3/4] overflow-hidden">
@@ -118,10 +118,10 @@ const OverOns = () => {
         <div className="container mx-auto px-6 lg:px-16">
           <div className="grid md:grid-cols-2 gap-px bg-border">
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.5 }}
               className="bg-card p-8 md:p-12"
             >
               <Star className="w-5 h-5 text-muted-foreground mb-6" />
@@ -142,10 +142,10 @@ const OverOns = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
               className="bg-card p-8 md:p-12"
             >
               <ShieldCheck className="w-5 h-5 text-muted-foreground mb-6" />
@@ -173,10 +173,10 @@ const OverOns = () => {
         <div className="container mx-auto px-6 lg:px-16">
           <div className="max-w-3xl mx-auto text-center">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5 }}
             >
               <Users className="w-6 h-6 text-muted-foreground mx-auto mb-6" />
               <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">
@@ -200,10 +200,10 @@ const OverOns = () => {
       <section className="py-16 md:py-28 lg:py-36 bg-background">
         <div className="container mx-auto px-6 lg:px-16">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5 }}
             className="text-center mb-12 md:mb-16"
           >
             <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">
@@ -218,10 +218,10 @@ const OverOns = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
             className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border max-w-4xl mx-auto"
           >
             <div className="bg-card p-6 text-center group">

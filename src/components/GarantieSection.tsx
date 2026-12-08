@@ -15,10 +15,10 @@ const GarantieSection = () => {
     <section className="py-16 md:py-28 bg-background">
       <div className="mx-auto px-5 md:px-[90px] max-w-[1920px]">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.5 }}
           className="grid lg:grid-cols-[1fr_1.2fr] gap-px bg-border border border-border"
         >
           {/* Left — logo block */}

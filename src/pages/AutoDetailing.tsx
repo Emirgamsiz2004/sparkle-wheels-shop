@@ -84,9 +84,9 @@ const AutoDetailing = () => {
         </div>
         <div className="relative z-10 flex flex-col justify-end h-full container mx-auto px-6 lg:px-16 pb-12 md:pb-16">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5 }}
           >
             <Link
               to="/"
@@ -113,10 +113,10 @@ const AutoDetailing = () => {
         <div className="container mx-auto px-6 lg:px-16">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5 }}
             >
               <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tight mb-6 leading-tight">
                 Uw auto als nieuw,
@@ -137,10 +137,10 @@ const AutoDetailing = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
             >
               <div className="grid grid-cols-3 gap-px bg-border">
                 {[
@@ -163,10 +163,10 @@ const AutoDetailing = () => {
       <section className="py-12 md:py-28 bg-background">
         <div className="container mx-auto px-6 lg:px-16">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5 }}
             className="mb-12 md:mb-16"
           >
             <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">
@@ -181,10 +181,10 @@ const AutoDetailing = () => {
             {behandelingen.map((b, i) => (
               <motion.article
                 key={b.title}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.08 }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
                 className="bg-card group overflow-hidden"
               >
                 <div className="aspect-[4/3] overflow-hidden">
@@ -226,10 +226,10 @@ const AutoDetailing = () => {
       <section className="py-12 md:py-28 bg-card">
         <div className="container mx-auto px-6 lg:px-16 max-w-4xl">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5 }}
           >
             <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tight mb-6">
               Wat kost een detailing bij Platin Automotive?
@@ -246,10 +246,10 @@ const AutoDetailing = () => {
       <section className="py-12 md:py-28 bg-background">
         <div className="container mx-auto px-6 lg:px-16 max-w-4xl">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5 }}
           >
             <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tight mb-6">
               Maak een afspraak voor detailing
@@ -354,10 +354,10 @@ const AutoDetailing = () => {
           <div className="grid lg:grid-cols-2 gap-px bg-border">
             {/* Afspraak formulier */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5 }}
               className="bg-background p-6 md:p-10"
             >
               <p className="text-[10px] tracking-[0.3em] uppercase font-body font-medium text-muted-foreground mb-2">
@@ -374,10 +374,10 @@ const AutoDetailing = () => {
 
             {/* Snel contact */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
               className="bg-background p-6 md:p-10 flex flex-col"
             >
               <p className="text-[10px] tracking-[0.3em] uppercase font-body font-medium text-muted-foreground mb-2">

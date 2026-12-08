@@ -9,10 +9,10 @@ const DetailingCTASection = () => {
     <section className="py-16 md:py-24 bg-background border-t border-border">
       <div className="mx-auto px-5 md:px-[90px] max-w-[1920px]">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.5 }}
           className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center"
         >
           {/* Text */}
