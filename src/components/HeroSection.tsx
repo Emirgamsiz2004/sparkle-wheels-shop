@@ -212,7 +212,7 @@ const HeroSection = () => {
 
       {/* Scroll indicator */}
       <motion.a
-        href="#diensten"
+        href="#voorraad"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}

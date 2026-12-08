@@ -27,9 +27,9 @@ const Footer = () => {
     <footer className="bg-card border-t border-border">
       <div className="mx-auto px-6 md:px-16 max-w-[1920px] py-12 md:py-16">
         {/* Main grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {/* Col 1 — Logo */}
-          <div className="flex flex-col gap-4">
+          <div className="col-span-2 md:col-span-1 flex flex-col gap-4">
             <Link to="/">
               <img src={logo} alt="Platin Automotive" className="h-8 w-auto opacity-60 hover:opacity-100 transition-opacity" />
             </Link>

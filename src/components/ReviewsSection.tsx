@@ -147,7 +147,7 @@ export default function ReviewsSection() {
     ));
 
   if (loading) return (
-    <section className="py-20 bg-background">
+    <section className="py-14 md:py-20 bg-background">
       <div className="container mx-auto px-5 lg:px-16 max-w-[1920px] text-center">
         <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
       </div>
@@ -159,7 +159,7 @@ export default function ReviewsSection() {
   const loopedReviews = [...reviews, ...reviews, ...reviews];
 
   return (
-    <section className="py-20 bg-background overflow-hidden">
+    <section className="py-14 md:py-20 bg-background overflow-hidden">
       <div className="container mx-auto px-5 lg:px-16 max-w-[1920px]">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
