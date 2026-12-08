@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CalendarDays, MessageCircle, Phone, RefreshCw } from "lucide-react";
+import { CalendarDays, MessageCircle, Phone, RefreshCw, ShieldCheck, BadgeCheck, Clock } from "lucide-react";
 import TradeInRequestModal from "@/components/TradeInRequestModal";
 import VehicleBookingCard from "@/components/VehicleBookingCard";
 import { Button } from "@/components/ui/button";
@@ -31,6 +31,13 @@ export default function VehicleDetailActions({ vehicleId, merk, model, bouwjaar,
           <a href="tel:+31717812525" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><Phone className="h-3.5 w-3.5" /> Bellen</a>
           <span className="h-3 w-px bg-border" />
           <a href={`https://wa.me/31717812525?text=${encodeURIComponent(`Hallo, ik heb interesse in de ${vehicleName}.`)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><MessageCircle className="h-3.5 w-3.5" /> WhatsApp</a>
+        </div>
+
+        {/* Vertrouwen op het beslismoment */}
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t border-border/50 pt-3 text-[10px] font-body tracking-wide text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-muted-foreground/70" /> RDW-erkend</span>
+          <span className="inline-flex items-center gap-1.5"><BadgeCheck className="h-3.5 w-3.5 text-muted-foreground/70" /> NAP-gecontroleerd</span>
+          <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-muted-foreground/70" /> Reactie binnen 1 werkdag</span>
         </div>
       </div>
 
