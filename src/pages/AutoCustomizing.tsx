@@ -265,7 +265,7 @@ const AutoCustomizing = () => {
 
               <div className="space-y-4 mb-8">
                 <a
-                  href="tel:+31620686868"
+                  href="tel:+31717812525"
                   className="group flex items-center gap-4 p-4 border border-border hover:border-foreground/30 transition-all duration-300"
                 >
                   <Phone className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" />

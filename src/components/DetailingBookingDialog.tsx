@@ -39,6 +39,8 @@ export interface DetailingBookingProps {
   diensten: string[];
   totalPrice: number;
   totalMinuten: number;
+  /** Korte lijst van wat er in het gekozen pakket zit */
+  inbegrepen?: string[];
 }
 
 const Label = ({ children }: { children: React.ReactNode }) => (
@@ -89,7 +91,7 @@ interface Booking {
 }
 
 const DetailingBookingDialog = ({
-  open, onOpenChange, summary, voertuigType, pakket, extras, diensten, totalPrice, totalMinuten,
+  open, onOpenChange, summary, voertuigType, pakket, extras, diensten, totalPrice, totalMinuten, inbegrepen,
 }: DetailingBookingProps) => {
   const [step, setStep] = useState<1 | 2>(1);
   const [date, setDate] = useState<Date | undefined>();
@@ -370,6 +372,35 @@ const DetailingBookingDialog = ({
             </div>
           ) : step === 1 ? (
             <div>
+              <div className="mb-5 rounded-xl bg-white/[0.03] border border-white/10 p-4">
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <div className="min-w-0">
+                    <p className="text-[10px] tracking-[0.14em] uppercase text-white/50 font-semibold mb-0.5">Uw selectie</p>
+                    <p className="text-sm text-white font-medium truncate">
+                      {pakket} · {voertuigType}
+                      {extras.length > 0 && <span className="text-white/60"> · +{extras.length} extra{extras.length === 1 ? "" : "'s"}</span>}
+                    </p>
+                  </div>
+                  <p className="text-white font-display font-semibold text-lg shrink-0">vanaf €{totalPrice}</p>
+                </div>
+                {inbegrepen && inbegrepen.length > 0 && (
+                  <details className="mt-3 group">
+                    <summary className="inline-flex items-center gap-1.5 text-xs text-white/60 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:text-white transition-colors select-none">
+                      Wat zit erin?
+                      <span className="group-open:hidden">+</span>
+                      <span className="hidden group-open:inline">−</span>
+                    </summary>
+                    <ul className="mt-2.5 grid sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                      {inbegrepen.map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-xs text-white/75">
+                          <Check className="w-3 h-3 mt-0.5 shrink-0 text-white/50" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </div>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <Label>Datum</Label>
@@ -471,7 +502,7 @@ const DetailingBookingDialog = ({
 
           <p className="text-[11px] text-white/40 mt-6 leading-relaxed text-center">
             Alle prijzen zijn inclusief 21% BTW · Locatie: Cilinderweg 99, Roelofarendsveen · Vragen? Bel{" "}
-            <a href="tel:+31620686868" className="text-white/70 hover:text-white">071-781 25 25</a>
+            <a href="tel:+31717812525" className="text-white/70 hover:text-white">071-781 25 25</a>
           </p>
         </div>
       </DialogContent>

@@ -614,7 +614,7 @@ const DetailingConfigurator = () => {
               <p className="text-[10px] tracking-[0.14em] uppercase text-muted-foreground mb-2 font-semibold">
                 Voertuigmaat
               </p>
-              <div className="inline-flex bg-card border border-white/10 rounded-md p-1 w-full md:w-auto">
+              <div className="inline-flex bg-card border border-white/10 rounded-none p-1 w-full md:w-auto">
                 {SIZES.map((s) => {
                   const active = size === s.key;
                   return (
@@ -623,9 +623,9 @@ const DetailingConfigurator = () => {
                       type="button"
                       onClick={() => setSize(s.key)}
                       className={cn(
-                        "flex-1 md:flex-none px-4 md:px-5 py-2 rounded-md text-xs md:text-sm font-medium transition-all whitespace-nowrap",
+                        "flex-1 md:flex-none px-4 md:px-5 py-2 rounded-none text-xs md:text-sm font-medium transition-all whitespace-nowrap",
                         active
-                          ? "bg-accent text-accent-foreground shadow-sm"
+                          ? "bg-foreground text-background shadow-sm"
                           : "text-white/70 hover:text-white",
                       )}
                     >
@@ -637,7 +637,7 @@ const DetailingConfigurator = () => {
             </div>
             <p className="text-xs text-muted-foreground md:text-right">
               Camper, caravan of vrachtwagen?{" "}
-              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="text-accent hover:underline font-medium">
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-4 hover:text-white font-medium">
                 Vraag een prijs op maat
               </a>
             </p>
@@ -659,7 +659,7 @@ const DetailingConfigurator = () => {
                 type="button"
                 onClick={() => setTab(t.key)}
                 className={cn(
-                  "px-5 py-2.5 rounded-md text-sm font-medium transition-all border",
+                  "px-5 py-2.5 rounded-none text-sm font-medium transition-all border",
                   active
                     ? "bg-white/10 text-white border-white/20"
                     : "bg-transparent text-white/60 border-white/10 hover:text-white hover:border-white/20",
@@ -684,17 +684,17 @@ const DetailingConfigurator = () => {
                 id={`pkg-${p.id}`}
                 key={p.id}
                 className={cn(
-                  "relative flex flex-col rounded-md border p-5 transition-all bg-card scroll-mt-32",
-                  p.popular ? "border-accent/40" : "border-white/10",
-                  active && "ring-2 ring-accent border-accent",
+                  "relative flex flex-col rounded-none border p-5 transition-all bg-card scroll-mt-32",
+                  p.popular ? "border-foreground/40" : "border-white/10",
+                  active && "ring-1 ring-foreground border-foreground",
                 )}
               >
                 {p.popular && (
-                  <span className="absolute -top-3 left-6 inline-flex items-center gap-1 px-3 py-1 bg-accent text-accent-foreground rounded-sm text-[10px] font-bold tracking-[0.14em] uppercase">
+                  <span className="absolute -top-3 left-6 inline-flex items-center gap-1 px-3 py-1 bg-foreground text-background rounded-none text-[10px] font-bold tracking-[0.14em] uppercase">
                     <Sparkles className="w-3 h-3" /> Meest gekozen
                   </span>
                 )}
-                <p className="text-[10px] tracking-[0.14em] uppercase text-accent/80 font-semibold mb-2">
+                <p className="text-[10px] tracking-[0.14em] uppercase text-muted-foreground font-semibold mb-2">
                   {p.levelLabel}
                 </p>
                 <h3 className="font-display text-xl font-semibold text-foreground mb-2">{p.name}</h3>
@@ -711,7 +711,7 @@ const DetailingConfigurator = () => {
                 <div className="space-y-4 mb-4 flex-1">
                   {firstSection && (
                     <div>
-                      <p className="text-[10px] tracking-[0.18em] uppercase text-white/45 font-semibold mb-2">
+                      <p className="text-xs font-semibold text-white/60 mb-2">
                         {firstSection.title}
                       </p>
                       <ul className="space-y-1.5">
@@ -719,8 +719,8 @@ const DetailingConfigurator = () => {
                           const dim = f.toLowerCase().startsWith("alles van");
                           return (
                             <li key={f} className="flex items-start gap-2 text-sm">
-                              <Check className={cn("w-3.5 h-3.5 mt-1 flex-shrink-0", dim ? "text-white/40" : "text-accent")} />
-                              <span className={cn("leading-snug", dim ? "text-white/55 italic" : "text-white/85")}>{f}</span>
+                              <Check className={cn("w-3.5 h-3.5 mt-1 flex-shrink-0", dim ? "text-white/40" : "text-foreground/70")} />
+                              <span className={cn("leading-snug", dim ? "text-white/55" : "text-white/85")}>{f}</span>
                             </li>
                           );
                         })}
@@ -729,7 +729,7 @@ const DetailingConfigurator = () => {
                   )}
                   {isExpanded && restSections.map((sec) => (
                     <div key={sec.title}>
-                      <p className="text-[10px] tracking-[0.18em] uppercase text-white/45 font-semibold mb-2">
+                      <p className="text-xs font-semibold text-white/60 mb-2">
                         {sec.title}
                       </p>
                       <ul className="space-y-1.5">
@@ -737,8 +737,8 @@ const DetailingConfigurator = () => {
                           const dim = f.toLowerCase().startsWith("alles van");
                           return (
                             <li key={f} className="flex items-start gap-2 text-sm">
-                              <Check className={cn("w-3.5 h-3.5 mt-1 flex-shrink-0", dim ? "text-white/40" : "text-accent")} />
-                              <span className={cn("leading-snug", dim ? "text-white/55 italic" : "text-white/85")}>{f}</span>
+                              <Check className={cn("w-3.5 h-3.5 mt-1 flex-shrink-0", dim ? "text-white/40" : "text-foreground/70")} />
+                              <span className={cn("leading-snug", dim ? "text-white/55" : "text-white/85")}>{f}</span>
                             </li>
                           );
                         })}
@@ -766,21 +766,21 @@ const DetailingConfigurator = () => {
                 {p.tip && (
                   <p className="text-xs text-muted-foreground mb-4 pb-4 border-b border-white/5">
                     {p.tip.text} —{" "}
-                    <Link to={p.tip.to} className="text-accent hover:underline">meer info</Link>
+                    <Link to={p.tip.to} className="text-foreground underline underline-offset-4 hover:text-white">meer info</Link>
                   </p>
                 )}
 
                 <button
                   type="button"
-                  onClick={() => setSelectedId(active ? null : p.id)}
+                  onClick={() => (active ? setBookingOpen(true) : setSelectedId(p.id))}
                   className={cn(
-                    "w-full py-3 rounded-md text-sm font-semibold transition-colors",
+                    "w-full py-3 rounded-none text-sm font-semibold transition-colors",
                     active
-                      ? "bg-white/10 text-white hover:bg-white/15"
-                      : "bg-accent text-accent-foreground hover:bg-accent/85",
+                      ? "bg-foreground text-background hover:bg-foreground/90"
+                      : "bg-white/10 text-white hover:bg-white/15",
                   )}
                 >
-                  {active ? "Gekozen — klik om te wisselen" : "Kies dit pakket"}
+                  {active ? "Plan afspraak →" : "Kies dit pakket"}
                 </button>
               </article>
             );
@@ -789,7 +789,7 @@ const DetailingConfigurator = () => {
 
         {/* Cards — Mobile clear comparison list */}
         <div className="md:hidden mb-10 space-y-3">
-          <div className="rounded-md border border-white/10 bg-card overflow-hidden divide-y divide-white/10">
+          <div className="rounded-none border border-white/10 bg-card overflow-hidden divide-y divide-white/10">
             {visiblePackages.map((p) => {
               const active = selectedId === p.id;
               const focused = mobileDetailPackage?.id === p.id;
@@ -802,18 +802,18 @@ const DetailingConfigurator = () => {
                   id={`pkg-m-${p.id}`}
                   className={cn(
                     "scroll-mt-32 p-4 transition-colors",
-                    focused && "bg-accent/5",
-                    active && "bg-accent/10",
+                    focused && "bg-white/[0.03]",
+                    active && "bg-white/[0.06]",
                   )}
                 >
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <button type="button" onClick={() => setMobileDetailId(p.id)} className="min-w-0 flex-1 text-left">
                       <div className="flex items-center gap-2 mb-1.5">
-                        <p className="text-[9px] tracking-[0.14em] uppercase text-accent/80 font-semibold leading-none">
+                        <p className="text-[9px] tracking-[0.14em] uppercase text-muted-foreground font-semibold leading-none">
                           {p.levelLabel}
                         </p>
                         {p.popular && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-accent text-accent-foreground rounded-sm text-[9px] font-bold uppercase whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-foreground text-background rounded-none text-[9px] font-bold uppercase whitespace-nowrap">
                             <Sparkles className="w-2.5 h-2.5" /> Top
                           </span>
                         )}
@@ -839,7 +839,7 @@ const DetailingConfigurator = () => {
                   <ul className="space-y-1.5 mb-3">
                     {highlights.map((item) => (
                       <li key={item} className="flex items-start gap-2 text-sm text-foreground">
-                        <Check className="w-3.5 h-3.5 mt-1 flex-shrink-0 text-accent" />
+                        <Check className="w-3.5 h-3.5 mt-1 flex-shrink-0 text-foreground/70" />
                         <span className="leading-snug">{item}</span>
                       </li>
                     ))}
@@ -848,23 +848,23 @@ const DetailingConfigurator = () => {
                   <div className="grid grid-cols-[1fr_auto] gap-2">
                     <button
                       type="button"
-                      onClick={() => setSelectedId(active ? null : p.id)}
+                      onClick={() => (active ? setBookingOpen(true) : setSelectedId(p.id))}
                       className={cn(
-                        "py-2.5 px-3 rounded-md text-sm font-semibold transition-colors",
+                        "py-2.5 px-3 rounded-none text-sm font-semibold transition-colors",
                         active
-                          ? "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                          : "bg-accent text-accent-foreground hover:bg-accent/85",
+                          ? "bg-foreground text-background hover:bg-foreground/90"
+                          : "bg-white/10 text-white hover:bg-white/15",
                       )}
                     >
-                      {active ? "Gekozen" : "Kies pakket"}
+                      {active ? "Plan afspraak →" : "Kies pakket"}
                     </button>
                     <button
                       type="button"
                       onClick={() => setMobileDetailId(p.id)}
                       className={cn(
-                        "py-2.5 px-3 rounded-md text-sm font-semibold border transition-colors",
+                        "py-2.5 px-3 rounded-none text-sm font-semibold border transition-colors",
                         focused
-                          ? "border-accent bg-accent/10 text-foreground"
+                          ? "border-foreground/50 bg-white/5 text-foreground"
                           : "border-white/10 bg-secondary text-secondary-foreground",
                       )}
                     >
@@ -877,14 +877,14 @@ const DetailingConfigurator = () => {
           </div>
 
           {mobileDetailPackage && (
-            <article className="rounded-md border border-white/10 bg-card p-4 animate-in fade-in duration-200">
+            <article className="rounded-none border border-white/10 bg-card p-4 animate-in fade-in duration-200">
               <div className="border-b border-white/10 pb-4 mb-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <p className="text-[10px] tracking-[0.14em] uppercase text-accent/80 font-semibold">
+                  <p className="text-[10px] tracking-[0.14em] uppercase text-muted-foreground font-semibold">
                     {mobileDetailPackage.levelLabel}
                   </p>
                   {mobileDetailPackage.popular && (
-                    <span className="inline-flex items-center gap-1 px-2 py-1 bg-accent text-accent-foreground rounded-sm text-[9px] font-bold uppercase">
+                    <span className="inline-flex items-center gap-1 px-2 py-1 bg-foreground text-background rounded-none text-[9px] font-bold uppercase">
                       <Sparkles className="w-2.5 h-2.5" /> Meest gekozen
                     </span>
                   )}
@@ -895,7 +895,7 @@ const DetailingConfigurator = () => {
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                   {mobileDetailPackage.forWho}
                 </p>
-                <div className="flex items-end justify-between gap-3 rounded-md bg-secondary p-3">
+                <div className="flex items-end justify-between gap-3 rounded-none bg-secondary p-3">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground font-semibold">
                       Richtprijs
@@ -910,8 +910,8 @@ const DetailingConfigurator = () => {
 
               <div className="space-y-3 mb-4">
                 {mobileDetailPackage.sections.map((sec) => (
-                  <div key={sec.title} className="rounded-md border border-white/10 p-3">
-                    <p className="text-[10px] tracking-[0.16em] uppercase text-muted-foreground font-semibold mb-2">
+                  <div key={sec.title} className="rounded-none border border-white/10 p-3">
+                    <p className="text-xs font-semibold text-muted-foreground mb-2">
                       {sec.title}
                     </p>
                     <ul className="space-y-1.5">
@@ -919,8 +919,8 @@ const DetailingConfigurator = () => {
                         const dim = f.toLowerCase().startsWith("alles van");
                         return (
                           <li key={f} className="flex items-start gap-2 text-sm">
-                            <Check className={cn("w-3.5 h-3.5 mt-1 flex-shrink-0", dim ? "text-muted-foreground" : "text-accent")} />
-                            <span className={cn("leading-snug", dim ? "text-muted-foreground italic" : "text-foreground")}>{f}</span>
+                            <Check className={cn("w-3.5 h-3.5 mt-1 flex-shrink-0", dim ? "text-muted-foreground" : "text-foreground/70")} />
+                            <span className={cn("leading-snug", dim ? "text-muted-foreground" : "text-foreground")}>{f}</span>
                           </li>
                         );
                       })}
@@ -932,21 +932,21 @@ const DetailingConfigurator = () => {
               {mobileDetailPackage.tip && (
                 <p className="text-xs text-muted-foreground mb-3">
                   {mobileDetailPackage.tip.text} —{" "}
-                  <Link to={mobileDetailPackage.tip.to} className="text-accent hover:underline">meer info</Link>
+                  <Link to={mobileDetailPackage.tip.to} className="text-foreground underline underline-offset-4 hover:text-white">meer info</Link>
                 </p>
               )}
 
               <button
                 type="button"
-                onClick={() => setSelectedId(selectedId === mobileDetailPackage.id ? null : mobileDetailPackage.id)}
+                onClick={() => (selectedId === mobileDetailPackage.id ? setBookingOpen(true) : setSelectedId(mobileDetailPackage.id))}
                 className={cn(
-                  "w-full py-3 rounded-md text-sm font-semibold transition-colors",
+                  "w-full py-3 rounded-none text-sm font-semibold transition-colors",
                   selectedId === mobileDetailPackage.id
-                    ? "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                    : "bg-accent text-accent-foreground hover:bg-accent/85",
+                    ? "bg-foreground text-background hover:bg-foreground/90"
+                    : "bg-white/10 text-white hover:bg-white/15",
                 )}
               >
-                {selectedId === mobileDetailPackage.id ? "Gekozen — tik om te wisselen" : "Kies dit pakket"}
+                {selectedId === mobileDetailPackage.id ? "Plan afspraak →" : "Kies dit pakket"}
               </button>
             </article>
           )}
@@ -1003,8 +1003,8 @@ const DetailingConfigurator = () => {
               { n: 3, t: "Wij gaan aan de slag", d: "Onze detailers behandelen uw auto met professionele producten en apparatuur." },
               { n: 4, t: "Oplevering", d: "U ontvangt uw auto terug met onderhoudsadvies om het resultaat lang mooi te houden." },
             ].map((s) => (
-              <div key={s.n} className="rounded-md border border-white/10 bg-card p-6">
-                <div className="w-9 h-9 rounded-full bg-accent text-accent-foreground inline-flex items-center justify-center font-bold text-sm mb-3">
+              <div key={s.n} className="rounded-none border border-white/10 bg-card p-6">
+                <div className="w-9 h-9 rounded-none bg-foreground text-background inline-flex items-center justify-center font-bold text-sm mb-3">
                   {s.n}
                 </div>
                 <h4 className="font-display text-base font-semibold text-foreground mb-2">{s.t}</h4>
@@ -1033,7 +1033,7 @@ const DetailingConfigurator = () => {
               </div>
               <div className="flex items-baseline gap-2 md:border-l md:border-white/10 md:pl-6">
                 <span className="text-xs text-white/50">vanaf</span>
-                <span className="font-display text-2xl md:text-3xl font-bold text-accent">
+                <span className="font-display text-2xl md:text-3xl font-bold text-white">
                   €{total.toLocaleString("nl-NL")}
                 </span>
               </div>
@@ -1041,7 +1041,7 @@ const DetailingConfigurator = () => {
                 <button
                   type="button"
                   onClick={() => setBookingOpen(true)}
-                  className="col-span-3 md:col-span-1 px-5 py-3 rounded-md bg-accent text-accent-foreground text-sm font-semibold hover:bg-accent/85 transition-colors"
+                  className="col-span-3 md:col-span-1 px-5 py-3 rounded-none bg-foreground text-background text-sm font-semibold hover:bg-foreground/90 transition-colors"
                 >
                   Boek online
                 </button>
@@ -1049,13 +1049,13 @@ const DetailingConfigurator = () => {
                   href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-white/5 border border-white/10 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-none bg-white/5 border border-white/10 text-white text-sm font-medium hover:bg-white/10 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" /> WhatsApp
                 </a>
                 <a
                   href="tel:+31717812525"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-white/5 border border-white/10 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-none bg-white/5 border border-white/10 text-white text-sm font-medium hover:bg-white/10 transition-colors"
                 >
                   <Phone className="w-4 h-4" /> <span className="hidden sm:inline">071-781 25 25</span><span className="sm:hidden">Bellen</span>
                 </a>
@@ -1077,6 +1077,7 @@ const DetailingConfigurator = () => {
           diensten={[selected.name, ...selectedAddonNames]}
           totalPrice={total}
           totalMinuten={selected.totalMinuten}
+          inbegrepen={selected.sections.flatMap((sec) => sec.items)}
         />
       )}
     </section>
@@ -1096,7 +1097,7 @@ interface AddonGroupProps {
 const AddonGroup = ({ title, hint, allowed, lockedText, options, selected, onToggle }: AddonGroupProps) => (
   <div
     className={cn(
-      "rounded-md border p-5 transition-opacity",
+      "rounded-none border p-5 transition-opacity",
       allowed ? "border-white/10 bg-card" : "border-white/5 bg-card/40 opacity-60",
     )}
   >
@@ -1118,22 +1119,22 @@ const AddonGroup = ({ title, hint, allowed, lockedText, options, selected, onTog
               disabled={!allowed}
               onClick={() => onToggle(o.id)}
               className={cn(
-                "w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-left text-sm transition-colors border",
+                "w-full flex items-center gap-3 px-3 py-2.5 rounded-none text-left text-sm transition-colors border",
                 !allowed && "cursor-not-allowed border-transparent",
-                allowed && checked && "bg-accent/10 border-accent/40 text-white",
+                allowed && checked && "bg-white/[0.06] border-foreground/40 text-white",
                 allowed && !checked && "border-white/5 hover:border-white/15 hover:bg-white/[0.03] text-white/85",
               )}
             >
               <span
                 className={cn(
-                  "w-4 h-4 rounded-sm border flex-shrink-0 flex items-center justify-center transition-colors",
-                  checked ? "bg-accent border-accent" : "border-white/25",
+                  "w-4 h-4 rounded-none border flex-shrink-0 flex items-center justify-center transition-colors",
+                  checked ? "bg-foreground border-foreground" : "border-white/25",
                 )}
               >
                 {checked && <Check className="w-3 h-3 text-background" strokeWidth={3} />}
               </span>
               <span className="flex-1">{o.name}</span>
-              <span className={cn("tabular-nums font-medium", checked ? "text-accent" : "text-white/60")}>
+              <span className={cn("tabular-nums font-medium", checked ? "text-white" : "text-white/60")}>
                 €{o.price}
               </span>
             </button>
