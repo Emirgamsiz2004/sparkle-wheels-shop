@@ -129,7 +129,7 @@ const VoorraadDetailPage = () => {
       ].filter((s) => s.value)
     : [];
 
-  // Sidebar key facts
+  // Sidebar key facts (desktop) — bewust kort; de volledige lijst staat in het Kenmerken-blok
   const sidebarFacts = vehicle
     ? [
         { label: "Kenteken", value: formattedKenteken || null },
@@ -138,11 +138,6 @@ const VoorraadDetailPage = () => {
         { label: "Brandstof", value: vehicle.brandstof },
         { label: "Transmissie", value: vehicle.transmissie?.replace(/,?\s*\d+\s*versnellingen?/i, "").trim() || null },
         { label: "Vermogen", value: vehicle.vermogen_pk ? `${vehicle.vermogen_pk} pk` : null },
-        { label: "Carrosserie", value: vehicle.carrosserie },
-        { label: "Kleur", value: vehicle.kleur },
-        { label: "Aantal eigenaren", value: vehicle.aantal_eigenaren || null },
-        { label: "APK tot", value: vehicle.extra?.apk || null },
-        { label: "BTW/Marge", value: vehicle.btw_marge || null },
       ].filter((s) => s.value)
     : [];
 
@@ -292,7 +287,7 @@ const VoorraadDetailPage = () => {
                       <LeaseCalculatorPopover prijs={vehicle.prijs} />
                     </div>
                     <p className="text-[11px] font-body text-muted-foreground/70 leading-relaxed">
-                      Indicatief. 10,9% rente, 72 mnd, 10% aanbetaling, 30% slottermijn. Onder voorbehoud van kredietgoedkeuring.
+                      Indicatief maandbedrag, onder voorbehoud van kredietgoedkeuring.
                     </p>
                   </div>
                 )}
@@ -303,6 +298,12 @@ const VoorraadDetailPage = () => {
                   <span>{vehicle.bouwjaar}</span>
                   <span className="text-muted-foreground">·</span>
                   <span>{vehicle.kilometerstand ? `${Number(vehicle.kilometerstand).toLocaleString("nl-NL")} km` : ""}</span>
+                  {vehicle.brandstof && (
+                    <>
+                      <span className="text-muted-foreground">·</span>
+                      <span className="capitalize">{vehicle.brandstof}</span>
+                    </>
+                  )}
                   {vehicle.nap === "1" && (
                     <img src={napLogo} alt="NAP" className="h-4 object-contain ml-0.5" />
                   )}
@@ -322,15 +323,6 @@ const VoorraadDetailPage = () => {
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
-
-                <div className="border-t border-border pt-4 space-y-2.5">
-                  {sidebarFacts.map((fact) => (
-                    <div key={fact.label} className="flex items-center justify-between">
-                      <span className="text-[11px] font-body text-muted-foreground">{fact.label}</span>
-                      <span className="text-[11px] font-body font-medium text-foreground capitalize">{fact.value}</span>
-                    </div>
-                  ))}
-                </div>
 
               </div>
 
@@ -421,7 +413,7 @@ const VoorraadDetailPage = () => {
                         <LeaseCalculatorPopover prijs={vehicle.prijs} />
                       </div>
                       <p className="text-[11px] font-body text-muted-foreground/70 leading-relaxed max-w-sm">
-                        Indicatief. 10,9% rente, 72 mnd, 10% aanbetaling, 30% slottermijn. Onder voorbehoud van kredietgoedkeuring.
+                        Indicatief maandbedrag, onder voorbehoud van kredietgoedkeuring.
                       </p>
                     </div>
                   )}

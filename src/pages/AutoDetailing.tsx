@@ -197,7 +197,7 @@ const AutoDetailing = () => {
                 </div>
                 <div className="p-5 md:p-6">
                   <div className="flex items-center gap-2 mb-2">
-                    <CheckCircle className="w-4 h-4 text-amber-400 shrink-0" />
+                    <CheckCircle className="w-4 h-4 text-foreground/60 shrink-0" />
                     <h3 className="text-sm md:text-base font-display font-semibold text-foreground">
                       {b.title}
                     </h3>
