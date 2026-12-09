@@ -70,7 +70,8 @@ const FinancieringSection = ({ showCalculator = true }: FinancieringSectionProps
                 to="/financiering"
                 className="group inline-flex items-center justify-center gap-3 bg-foreground text-background px-7 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase hover:bg-primary hover:text-primary-foreground transition-all duration-300"
               >
-                Hoe werkt het?
+                <span className="lg:hidden">Bereken uw maandbedrag</span>
+                <span className="hidden lg:inline">Hoe werkt het?</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
@@ -82,21 +83,21 @@ const FinancieringSection = ({ showCalculator = true }: FinancieringSectionProps
               </Link>
             </div>
 
-            <p className="text-xs text-muted-foreground/70 font-body mt-5 max-w-xl leading-relaxed">
+            <p className="hidden lg:block text-xs text-muted-foreground/70 font-body mt-5 max-w-xl leading-relaxed">
               Ondernemer en een auto ergens anders gevonden? Stuur ons de advertentie
               met uw gewenste maandbedrag, aanbetaling en looptijd. Financiering van
               externe auto's is uitsluitend zakelijk mogelijk.
             </p>
           </motion.div>
 
-          {/* Right — partner card */}
+          {/* Right — lease-calculator (alleen desktop; mobiel verwijst de knop naar /financiering) */}
           {showCalculator && (
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.15 }}
-              className="bg-background border border-border p-8 md:p-10"
+              className="hidden lg:block bg-background border border-border p-8 md:p-10"
             >
               <div className="flex items-center gap-4 mb-6 pb-6 border-b border-border">
                 <Calculator className="w-6 h-6 text-foreground" />

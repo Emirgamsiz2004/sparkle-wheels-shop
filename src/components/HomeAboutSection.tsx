@@ -65,8 +65,8 @@ const HomeAboutSection = () => {
             </Link>
           </motion.div>
 
-          {/* Right — pillars */}
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          {/* Right — pillars (2x2, ook op mobiel, zodat de sectie compact blijft) */}
+          <div className="lg:col-span-7 grid grid-cols-2 gap-2 sm:gap-4">
             {pillars.map((p, i) => {
               const Icon = p.icon;
               return (
@@ -76,17 +76,17 @@ const HomeAboutSection = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="group p-6 flex gap-5 items-start bg-background border border-border hover:border-foreground/10 transition-all duration-500"
+                  className="group p-4 md:p-6 flex flex-col sm:flex-row gap-3 sm:gap-5 items-start bg-background border border-border hover:border-foreground/10 transition-all duration-500"
                 >
                   <Icon
-                    className="w-5 h-5 mt-1 shrink-0 text-muted-foreground group-hover:text-foreground transition-colors duration-500"
+                    className="w-5 h-5 sm:mt-1 shrink-0 text-muted-foreground group-hover:text-foreground transition-colors duration-500"
                     strokeWidth={1.5}
                   />
                   <div>
-                    <h3 className="text-sm font-display font-semibold tracking-widest uppercase text-foreground mb-2">
+                    <h3 className="text-xs sm:text-sm font-display font-semibold tracking-widest uppercase text-foreground mb-1.5 sm:mb-2">
                       {p.title}
                     </h3>
-                    <p className="text-sm font-body font-light text-muted-foreground leading-relaxed">
+                    <p className="text-xs sm:text-sm font-body font-light text-muted-foreground leading-relaxed">
                       {p.text}
                     </p>
                   </div>
