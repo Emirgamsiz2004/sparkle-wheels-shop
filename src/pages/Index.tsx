@@ -48,8 +48,8 @@ const Index = () => {
       <DetailingPakkettenSection />
       <FinancieringSection />
       <HomeAboutSection />
-      <ServicesCompactSection />
       <ReviewsSection />
+      <ServicesCompactSection />
       <ContactSection />
       <Footer />
     </div>

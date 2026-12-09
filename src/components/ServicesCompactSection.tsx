@@ -32,28 +32,25 @@ const CompactServiceCard = ({ service, delay }: { service: Service; delay: numbe
     transition={{ duration: 0.5, delay }}
     className="group bg-card hover:bg-background transition-colors duration-300"
   >
-    <Link to={service.href} className="block p-4 md:p-5">
-      <div className="flex items-center gap-3">
-        <div className="w-12 h-12 shrink-0 overflow-hidden">
+    <Link to={service.href} className="block p-4 md:p-6">
+      <div className="flex items-center gap-4">
+        <div className="w-14 h-14 md:w-16 md:h-16 shrink-0 overflow-hidden">
           <img
             src={service.image}
             alt={service.alt}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            width={96}
-            height={96}
+            width={128}
+            height={128}
             loading="lazy"
           />
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-xs md:text-sm font-display font-semibold text-foreground">
+            <h3 className="text-sm md:text-base font-display font-semibold text-foreground">
               {service.title}
             </h3>
-            <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-accent transition-colors duration-300 shrink-0" />
+            <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors duration-300 shrink-0" />
           </div>
-          <p className="text-[10px] font-body text-muted-foreground/70 mt-0.5">
-            Bekijk dienst
-          </p>
         </div>
       </div>
     </Link>
@@ -62,14 +59,14 @@ const CompactServiceCard = ({ service, delay }: { service: Service; delay: numbe
 
 const ServicesCompactSection = () => {
   return (
-    <section className="py-12 md:py-16 bg-background border-t border-border">
+    <section className="py-14 md:py-20 bg-background border-t border-border">
       <div className="mx-auto px-5 md:px-[90px] max-w-[1920px]">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 md:mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 md:mb-10">
           <div>
-            <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-2">
+            <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">
               Compleet aanbod
             </p>
-            <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground tracking-tight">
+            <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tight">
               Alle diensten op een rij
             </h2>
           </div>
