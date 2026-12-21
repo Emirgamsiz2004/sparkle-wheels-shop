@@ -4,7 +4,7 @@ import { ArrowRight, Calculator, Briefcase, User, Percent } from "lucide-react";
 import { useState, useMemo } from "react";
 import { Slider } from "@/components/ui/slider";
 import { berekenLease, formatEuro, LEASE_DEFAULTS } from "@/lib/lease";
-import logoFinanciallease from "@/assets/logo-financiallease.png";
+import logoFinanciallease from "@/assets/logo-financiallease.webp";
 
 interface FinancieringSectionProps {
   showCalculator?: boolean;

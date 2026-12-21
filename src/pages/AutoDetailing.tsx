@@ -347,7 +347,7 @@ const AutoDetailing = () => {
                   </div>
                 </a>
                 <a
-                  href="https://wa.me/31620686868?text=Hallo%2C%20ik%20wil%20graag%20informatie%20over%20auto%20detailing."
+                  href="https://wa.me/31717812525?text=Hallo%2C%20ik%20wil%20graag%20informatie%20over%20auto%20detailing."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-4 p-4 border border-border hover:border-foreground/30 transition-all duration-300"

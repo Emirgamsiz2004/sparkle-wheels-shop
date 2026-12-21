@@ -2,6 +2,9 @@ import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App.tsx";
 import "./index.css";
+import { initTracking } from "./lib/tracking";
+
+initTracking();
 
 // Globale "scrolling" detectie — scrollbar toont alleen tijdens actief scrollen
 const SCROLL_TIMEOUT = 1000;

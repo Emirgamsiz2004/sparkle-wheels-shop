@@ -87,13 +87,14 @@ const ContactForm = () => {
     try {
       const id = crypto.randomUUID();
       // Save to database
-      await supabase.from("contact_aanmeldingen").insert({
+      const { error } = await supabase.from("contact_aanmeldingen").insert({
         id,
         naam: result.data.naam,
         email: result.data.email,
         telefoon: result.data.telefoon || null,
         bericht: result.data.bericht,
       });
+      if (error) throw error;
 
       await sendLeadToAutoRM({
         name: result.data.naam,
@@ -120,6 +121,12 @@ const ContactForm = () => {
       });
     } catch (err) {
       console.error("Contact form error:", err);
+      toast({
+        title: "Versturen is niet gelukt",
+        description: "Probeer het opnieuw, of bel of app ons op 071-781 25 25.",
+        variant: "destructive",
+      });
+      return;
     }
 
     setSubmitted(true);

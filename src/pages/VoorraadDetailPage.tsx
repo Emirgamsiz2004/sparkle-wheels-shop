@@ -11,7 +11,7 @@ import VehicleDetailActions from "@/components/VehicleDetailActions";
 import LeaseCalculatorPopover from "@/components/LeaseCalculatorPopover";
 import { berekenLeaseVanaf, isLeaseEligible, formatEuro, LEASE_DEFAULTS } from "@/lib/lease";
 import { getVoertuigFotoUrl } from "@/lib/vwePhoto";
-import napLogo from "@/assets/nap-logo.png";
+import napLogo from "@/assets/nap-logo.webp";
 import {
   ArrowLeft, Calendar,
   Gauge, Fuel, Settings2, Paintbrush, Car, X, ChevronLeft,
@@ -58,7 +58,9 @@ const VoorraadDetailPage = () => {
   }, [vehicle?.kenteken]);
 
   const isSold = vehicle?.dbStatus === "verkocht";
-  const photoUrls = (vehicle?.fotos ?? []).map((u) => getVoertuigFotoUrl(u, isSold, 1280));
+  // Op een telefoon is 800 pixels genoeg; dat scheelt meer dan de helft aan laadtijd.
+  const fotoBreedte = window.innerWidth < 768 ? 800 : 1280;
+  const photoUrls = (vehicle?.fotos ?? []).map((u) => getVoertuigFotoUrl(u, isSold, fotoBreedte));
   // Kleine varianten voor de thumbnail-strip: zelfde foto's, fractie van de bytes.
   const thumbUrls = (vehicle?.fotos ?? []).map((u) => getVoertuigFotoUrl(u, isSold, 160));
 
@@ -170,7 +172,7 @@ const VoorraadDetailPage = () => {
     );
   }
 
-  const mainPhoto = photoUrls[selectedPhoto] ?? getVoertuigFotoUrl(vehicle.afbeelding, isSold, 1280) ?? "/placeholder.svg";
+  const mainPhoto = photoUrls[selectedPhoto] ?? getVoertuigFotoUrl(vehicle.afbeelding, isSold, fotoBreedte) ?? "/placeholder.svg";
 
   return (
     <div className="min-h-screen bg-background">
@@ -238,7 +240,7 @@ const VoorraadDetailPage = () => {
                 className="aspect-[16/10] overflow-hidden bg-card cursor-pointer relative group"
                 onClick={() => photoUrls.length > 0 && setLightboxOpen(true)}
               >
-                <img src={mainPhoto} alt={title} className="w-full h-full object-cover transition-transform duration-500" />
+                <img src={mainPhoto} alt={title} fetchPriority="high" className="w-full h-full object-cover transition-transform duration-500" />
                 {photoUrls.length > 1 && (
                   <span className="absolute bottom-3 right-3 bg-background/80 backdrop-blur-sm px-3 py-1.5 text-[10px] font-body tracking-wider uppercase text-foreground">
                     {selectedPhoto + 1} / {photoUrls.length}

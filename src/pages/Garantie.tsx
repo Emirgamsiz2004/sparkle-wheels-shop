@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import { ShieldCheck, CheckCircle, AlertTriangle, Globe, FileDown, Phone, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
-import logoAutotrust from "@/assets/logo-autotrust.png";
+import logoAutotrust from "@/assets/logo-autotrust.webp";
 
 const Garantie = () => {
   return (
@@ -174,14 +174,14 @@ const Garantie = () => {
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a
-                  href="tel:+31713018060"
+                  href="tel:+31717812525"
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-background font-medium rounded-lg hover:bg-foreground/90 transition-colors text-sm"
                 >
                   <Phone className="h-4 w-4" />
-                  Bel ons: 071 - 301 80 60
+                  Bel ons: 071-781 25 25
                 </a>
                 <a
-                  href="https://wa.me/31612345678"
+                  href="https://wa.me/31717812525"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 border border-border font-medium rounded-lg hover:bg-accent transition-colors text-sm text-foreground"

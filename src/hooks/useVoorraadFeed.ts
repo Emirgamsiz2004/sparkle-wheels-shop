@@ -51,6 +51,12 @@ export interface VoorraadVoertuigDetail extends VoorraadVoertuig {
 }
 
 async function fetchVoorraad(): Promise<VoorraadVoertuig[]> {
+  // index.html start dit verzoek al vóór de app geladen is; gebruik dat één keer.
+  const w = window as Window & { __voorraad?: Promise<{ vehicles?: VoorraadVoertuig[] } | null> };
+  const early = await w.__voorraad;
+  delete w.__voorraad;
+  if (early?.vehicles) return early.vehicles;
+
   const { data, error } = await supabase.functions.invoke("fetch-voorraad");
   if (error) throw new Error(error.message || "Feed niet beschikbaar");
   if (data?.error) throw new Error(data.error);
@@ -63,6 +69,11 @@ async function fetchVoorraadDetail(id: string): Promise<VoorraadVoertuigDetail> 
   // dat verdubbelde de laadtijd van elke voertuigpagina.)
   const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
   const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  // index.html start dit verzoek al vóór de app geladen is; gebruik dat één keer.
+  const w = window as Window & { __autoDetail?: { id: string; data: Promise<{ vehicle?: VoorraadVoertuigDetail } | null> } };
+  const early = w.__autoDetail?.id === id ? await w.__autoDetail.data : null;
+  delete w.__autoDetail;
+  if (early?.vehicle) return early.vehicle;
   const res = await fetch(
     `https://${projectId}.supabase.co/functions/v1/fetch-voorraad?id=${encodeURIComponent(id)}`,
     {

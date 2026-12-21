@@ -1,8 +1,8 @@
-import logoAutotrust from "@/assets/logo-autotrust.png";
+import logoAutotrust from "@/assets/logo-autotrust.webp";
 import logoAutotrack from "@/assets/logo-autotrack.png";
 import logoMarktplaats from "@/assets/logo-marktplaats.png";
 import logoAutoscout24 from "@/assets/logo-autoscout24.png";
-import logoFinanciallease from "@/assets/logo-financiallease.png";
+import logoFinanciallease from "@/assets/logo-financiallease.webp";
 import logoVwe from "@/assets/logo-vwe.png";
 import logoGaspedaal from "@/assets/logo-gaspedaal.png";
 

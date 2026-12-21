@@ -1,23 +1,19 @@
 import { Helmet } from "react-helmet-async";
+import { MessageCircle, Phone } from "lucide-react";
 import { motion } from "framer-motion";
-import { ArrowRight, Wrench, Clock, Euro, MessageCircle, Phone, CheckCircle } from "lucide-react";
-import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ServiceForm from "@/components/ServiceForm";
-import FloatingCTA from "@/components/FloatingCTA";
 import ServiceSEOContent from "@/components/ServiceSEOContent";
-import onderhoudImg from "@/assets/onderhoud.jpg";
+import ReviewsSection from "@/components/ReviewsSection";
+import WerkplaatsPrijzen from "@/components/WerkplaatsPrijzen";
 
-const diensten = [
-  "Olie verversen",
-  "Filters vervangen",
-  "Remblokken & schijven",
-  "Banden wisselen",
-  "Airco service",
-  "Vloeistoffen bijvullen",
-  "Bougies vervangen",
-  "Accu vervangen",
+const WHATSAPP = "https://wa.me/31717812525?text=Hallo%2C%20ik%20wil%20graag%20een%20afspraak%20voor%20onderhoud.%20Mijn%20kenteken%20is%3A%20";
+
+const stappen = [
+  { titel: "Stuur uw kenteken", tekst: "Via WhatsApp, telefoon of het formulier. Vertel erbij wat er moet gebeuren." },
+  { titel: "U krijgt eerst een prijs", tekst: "Voor úw auto. Vinden wij tijdens het werk iets extra's, dan bellen wij u eerst." },
+  { titel: "Breng de auto langs", tekst: "Cilinderweg 99 in Roelofarendsveen, een paar minuten van de A4." },
 ];
 
 const OnderhoudReparatie = () => {
@@ -25,205 +21,115 @@ const OnderhoudReparatie = () => {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>Auto Onderhoud &amp; Reparatie Roelofarendsveen | Platin Automotive</title>
-        <meta name="description" content="Auto onderhoud en reparatie in Roelofarendsveen. Olie, remmen, banden, airco en meer. Eerlijke prijzen, snelle service. Maak vandaag een afspraak." />
+        <meta name="description" content="Auto onderhoud in Roelofarendsveen, vlak bij de A4. Kleine beurt vanaf €149, remmen, accu en storingen. Vooraf een prijs op uw kenteken. App of bel ons." />
         <link rel="canonical" href="https://platinautomotive.nl/diensten/onderhoud-reparatie" />
-        <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Auto Onderhoud &amp; Reparatie Roelofarendsveen | Platin Automotive" />
-        <meta property="og:description" content="Auto onderhoud en reparatie in Roelofarendsveen. Olie, remmen, banden, airco en meer. Eerlijke prijzen, snelle service. Maak vandaag een afspraak." />
+        <meta property="og:description" content="Auto onderhoud in Roelofarendsveen, vlak bij de A4. Kleine beurt vanaf €149, remmen, accu en storingen. Vooraf een prijs op uw kenteken. App of bel ons." />
         <meta property="og:url" content="https://platinautomotive.nl/diensten/onderhoud-reparatie" />
         <meta property="og:type" content="website" />
         <meta name="twitter:title" content="Auto Onderhoud &amp; Reparatie Roelofarendsveen | Platin Automotive" />
-        <meta name="twitter:description" content="Auto onderhoud en reparatie in Roelofarendsveen. Olie, remmen, banden, airco en meer. Eerlijke prijzen, snelle service. Maak vandaag een afspraak." />
-
+        <meta name="twitter:description" content="Auto onderhoud in Roelofarendsveen, vlak bij de A4. Kleine beurt vanaf €149, remmen, accu en storingen. Vooraf een prijs op uw kenteken. App of bel ons." />
       </Helmet>
       <Navbar />
-      <FloatingCTA targetId="afspraak" label="Afspraak maken" />
 
       {/* Hero */}
-      <section className="relative h-[50vh] md:h-[60vh] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${onderhoudImg})` }}
-        >
-          <div className="absolute inset-0 bg-background/80" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-        </div>
-        <div className="relative z-10 flex flex-col justify-end h-full container mx-auto px-6 lg:px-16 pb-12 md:pb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase font-body font-medium text-muted-foreground hover:text-foreground transition-colors mb-8"
+      <section className="relative min-h-[560px] md:min-h-[620px] flex items-end overflow-hidden">
+        <picture>
+        <source media="(max-width: 767px)" srcSet="/hero/garage-mobiel.webp" />
+        <img
+          src="/hero/garage.webp"
+          fetchPriority="high"
+          alt="De garage van Platin Automotive in Roelofarendsveen"
+          width={1600}
+          height={1066}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        </picture>
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-background/30" />
+        <div className="relative z-10 container mx-auto px-6 lg:px-16 pt-32 pb-12 md:pb-16">
+          <h1 className="max-w-3xl text-3xl md:text-5xl font-display font-bold text-foreground tracking-tight leading-tight">
+            Auto onderhoud en reparatie in Roelofarendsveen
+          </h1>
+          <p className="mt-4 max-w-xl text-base md:text-lg font-body text-foreground/80 leading-relaxed">
+            Stuur uw kenteken en u weet vooraf wat het kost. Voor bijna alle merken, vlak bij de A4.
+          </p>
+          <div className="mt-7 flex flex-col sm:flex-row gap-3">
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-3 bg-foreground text-background px-7 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase hover:bg-foreground/90 transition-all duration-300"
             >
-              <ArrowRight className="w-3.5 h-3.5 rotate-180" />
-              Terug naar home
-            </Link>
-            <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">
-              Diensten
-            </p>
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-display font-bold text-foreground tracking-tight">
-              Onderhoud & Reparatie
-            </h1>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Intro */}
-      <section className="py-16 md:py-28 bg-card">
-        <div className="container mx-auto px-6 lg:px-16">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              <MessageCircle className="w-4 h-4" />
+              App uw kenteken
+            </a>
+            <a
+              href="tel:+31717812525"
+              className="inline-flex items-center justify-center gap-3 border border-foreground/40 text-foreground px-7 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase hover:border-foreground transition-all duration-300"
             >
-              <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tight mb-6 leading-tight">
-                Betrouwbaar onderhoud
-                <br />
-                voor uw auto.
-              </h2>
-              <div className="space-y-4">
-                <p className="text-muted-foreground font-body font-light leading-relaxed">
-                  Bij Platin Automotive kunt u terecht voor al uw klein onderhoud. 
-                  Van een oliewissel tot het vervangen van remblokken — wij zorgen ervoor 
-                  dat uw auto in topconditie blijft.
-                </p>
-                <p className="text-muted-foreground font-body font-light leading-relaxed">
-                  Wij richten ons bewust op onderhoud en kleine reparaties. 
-                  Geen onnodige werkzaamheden, geen verrassingen op de factuur. 
-                  Altijd vooraf een duidelijke prijsindicatie.
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <div className="grid grid-cols-3 gap-px bg-border">
-                {[
-                  { icon: Euro, label: "Scherpe prijzen" },
-                  { icon: Clock, label: "Snel geholpen" },
-                  { icon: Wrench, label: "Vakwerk" },
-                ].map((item) => (
-                  <div key={item.label} className="bg-background p-5 md:p-6 flex flex-col items-center text-center">
-                    <item.icon className="w-5 h-5 text-muted-foreground mb-3" />
-                    <span className="text-[10px] tracking-[0.15em] uppercase font-body font-medium text-muted-foreground">{item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+              <Phone className="w-4 h-4" />
+              Bel 071-781 25 25
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Diensten overzicht */}
-      <section className="py-16 md:py-28 bg-background">
-        <div className="container mx-auto px-6 lg:px-16">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mb-12 md:mb-16"
-          >
-            <p className="text-[10px] tracking-[0.5em] uppercase font-body font-medium text-muted-foreground mb-3">
-              Werkzaamheden
-            </p>
-            <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tight">
-              Wat wij voor u doen
-            </h2>
-          </motion.div>
+      <WerkplaatsPrijzen />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border">
-            {diensten.map((dienst, i) => (
-              <motion.div
-                key={dienst}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.05 }}
-                className="bg-card p-5 md:p-6 flex items-center gap-3 group"
-              >
-                <CheckCircle className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors shrink-0" />
-                <span className="text-sm font-body text-foreground">{dienst}</span>
-              </motion.div>
+      {/* Zo werkt het */}
+      <section className="py-14 md:py-24 bg-card border-y border-border">
+        <div className="container mx-auto px-6 lg:px-16">
+          <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tight mb-8 md:mb-12">Zo werkt het</h2>
+          <ol className="grid md:grid-cols-3 gap-8 md:gap-12">
+            {stappen.map((s, i) => (
+              <li key={s.titel} className="border-t border-foreground/30 pt-5">
+                <h3 className="text-lg font-display font-semibold text-foreground">{i + 1}. {s.titel}</h3>
+                <p className="mt-2 text-sm md:text-base font-body text-muted-foreground leading-relaxed">{s.tekst}</p>
+              </li>
             ))}
-          </div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4 }}
-            className="text-xs font-body font-light text-muted-foreground mt-6"
-          >
-            Staat uw werkzaamheid er niet bij? Neem contact op — wij kijken graag wat we voor u kunnen betekenen.
-          </motion.p>
+          </ol>
         </div>
       </section>
 
-      {/* Afspraak + Quick contact */}
+      <ReviewsSection />
+
       <ServiceSEOContent
         sections={[
           {
-            heading: "Auto onderhoud en reparatie in Roelofarendsveen",
+            heading: "Wat zit er in een kleine en een grote beurt?",
             paragraphs: [
-              "Platin Automotive is uw vertrouwde adres voor klein onderhoud en reparaties aan personenauto's in Roelofarendsveen en omgeving. Onze monteurs zijn gespecialiseerd in periodiek onderhoud, slijtagedelen en kleine technische ingrepen waarmee uw auto betrouwbaar en veilig blijft rijden. Met moderne apparatuur, OBD-uitleesapparatuur en originele of gelijkwaardige onderdelen werken wij efficiënt, transparant en eerlijk.",
-              "Wij bedienen klanten uit Roelofarendsveen, Alphen aan den Rijn, Leiden, Leiderdorp, Nieuwkoop, Lisse, Sassenheim, Hoofddorp, Zoetermeer en de bredere Randstad. Dankzij onze ligging direct aan de N446 en op enkele minuten van de A4 en N11 zijn wij snel en goed bereikbaar.",
+              "Bij een kleine beurt krijgt uw auto nieuwe olie en een nieuw oliefilter. Ook kijken wij naar de remmen, banden, verlichting en vloeistoffen.",
+              "Bij een grote beurt vervangen wij daarnaast het luchtfilter en interieurfilter, en bij benzineauto's vaak de bougies. Wat er precies nodig is hangt af van uw auto en de kilometerstand.",
             ],
           },
           {
-            heading: "Klein onderhoud: olie, filters en vloeistoffen",
+            heading: "Waarom is het bij mijn auto duurder dan de vanafprijs?",
             paragraphs: [
-              "Periodiek onderhoud is de basis voor een lange levensduur van uw auto. Wij vervangen de motorolie volgens fabrieksvoorschrift, vernieuwen olie-, lucht-, brandstof- en interieurfilters en controleren alle vloeistofniveaus zoals koelvloeistof, remvloeistof, ruitensproeiervloeistof en stuurbekrachtigingsolie. Wij gebruiken hoogwaardige merkolie passend bij uw motor en uw rijstijl.",
-              "Tijdens elke onderhoudsbeurt voeren wij ook een visuele inspectie uit van de onderzijde, de banden, de remmen, de uitlaat en de ophanging. Zo signaleren wij problemen voordat ze duur worden. U ontvangt altijd een eerlijk advies — geen verkooppraatjes, alleen wat écht nodig is.",
+              "De ene motor heeft 3 liter olie nodig, de andere 9. Ook onderdelen verschillen flink in prijs. Daarom geldt de laagste prijs voor kleine auto's en krijgt u altijd vooraf een prijs op uw kenteken.",
             ],
           },
           {
-            heading: "Remmen, banden en ophanging",
+            heading: "Remmen: wanneer moeten ze vervangen worden?",
             paragraphs: [
-              "Remblokken, remschijven en remvloeistof horen tot de meest veiligheidskritische onderdelen van uw auto. Wij meten remblokdiktes nauwkeurig en vervangen ze tijdig met kwalitatieve onderdelen. Ook remschijven, remklauwen en de handremkabel pakken wij aan wanneer nodig.",
-              "Voor uw banden bieden wij montage, balanceren, uitlijnen, reparatie van lekke banden en seizoenswissel van winter- naar zomerbanden en omgekeerd. Wij adviseren u graag over het juiste bandenmerk en het juiste profiel voor uw rijstijl. Slijtage aan schokdempers, fuseekogels, stabilisatorstangen en draagarmen pakken wij eveneens aan.",
+              "Hoort u piepen of schuren, trilt het stuur bij het remmen of brandt er een remlampje? Laat het dan snel nakijken. Wij meten de remblokken en remschijven en laten u zien wat er versleten is.",
             ],
           },
           {
-            heading: "Airco service en seizoensonderhoud",
+            heading: "Houd ik mijn fabrieksgarantie?",
             paragraphs: [
-              "Een goed werkende airco zorgt niet alleen voor comfort in de zomer, maar voorkomt ook beslagen ruiten in de winter. Wij voeren een complete aircoservice uit: bijvullen van koudemiddel R134a of R1234yf, vervangen van de interieurfilter, controleren van het systeem op lekkage en desinfecteren van het ventilatiesysteem tegen schimmel en bacteriën.",
-              "Daarnaast bieden wij seizoensgebonden controles aan: voor de winter checken wij accu, antivries, ruitenwissers en banden; voor de zomer richten wij ons op airco, koeling en bandenspanning. Zo bent u in elk seizoen veilig op weg.",
+              "Ja. U mag uw auto bij een onafhankelijke garage laten onderhouden, zolang het werk volgens de voorschriften van de fabrikant gebeurt. Bewaar de factuur goed.",
             ],
           },
           {
-            heading: "Accu, bougies en startproblemen",
+            heading: "Aan welke merken werken jullie?",
             paragraphs: [
-              "Een auto die niet wil starten staat altijd op het verkeerde moment stil. Wij testen accu, dynamo en startmotor en vervangen accu's van topkwaliteit met aangepaste codering voor moderne start-stop systemen. Bougies, gloeibougies en bobines worden vervangen volgens fabrieksvoorschrift.",
-              "Met onze OBD-uitleesapparatuur lezen wij foutcodes uit en stellen we problemen snel vast. Bij motorstoringslampjes, vermogensverlies of vreemde geluiden kunt u altijd vrijblijvend langskomen voor een diagnose.",
+              "Aan bijna alle merken, zoals Volkswagen, Audi, BMW, Mercedes-Benz, Opel, Ford, Toyota, Peugeot, Skoda en Seat. Kunnen wij iets niet zelf, dan zeggen wij dat eerlijk.",
             ],
           },
           {
-            heading: "Eerlijke prijzen, geen verrassingen",
+            heading: "Waar zitten jullie?",
             paragraphs: [
-              "Bij Platin Automotive werken wij met scherpe, transparante tarieven. U krijgt vooraf een duidelijke prijsindicatie en wij voeren nooit werkzaamheden uit zonder uw akkoord. Onze werkplaatstarieven zijn aanzienlijk lager dan die van dealers, terwijl wij dezelfde kwaliteit leveren en uw fabrieksgarantie behouden.",
-              "Onderhoud aan uw auto bij een onafhankelijke garage zoals de onze tast de fabrieksgarantie niet aan, mits het werk volgens voorschrift wordt uitgevoerd. Wij stempelen het onderhoudsboekje en bewaren alle bonnen digitaal voor uw administratie.",
-            ],
-          },
-          {
-            heading: "Onderhoud voor alle merken en modellen",
-            paragraphs: [
-              "Wij werken aan vrijwel alle merken: Volkswagen, Audi, BMW, Mercedes-Benz, Opel, Ford, Toyota, Renault, Peugeot, Citroën, Skoda, SEAT, Volvo, Mini, Tesla en meer. Of u nu een benzine-, diesel-, hybride- of volledig elektrische auto rijdt — onze monteurs hebben de kennis en de juiste apparatuur. Voor specialistische werkzaamheden buiten onze focus verwijzen we eerlijk door.",
-            ],
-          },
-          {
-            heading: "Maak vandaag nog een afspraak",
-            paragraphs: [
-              "Heeft u een reparatie of onderhoudsbeurt nodig? Bel of WhatsApp ons op 071-781 25 25, mail naar info@platinautomotive.nl of plan online direct een afspraak via het formulier hieronder. Wij zitten aan de Cilinderweg 99 in Roelofarendsveen — gratis parkeren voor de deur, en op loopafstand een bakker en koffiezaak voor het geval u wacht.",
+              "Aan de Cilinderweg 99 in Roelofarendsveen, een paar minuten van de A4. Klanten komen ook uit Alphen aan den Rijn, Leiden, Leiderdorp, Nieuwkoop, Lisse, Sassenheim en Hoofddorp.",
             ],
           },
         ]}
@@ -283,7 +189,7 @@ const OnderhoudReparatie = () => {
                   </div>
                 </a>
                 <a
-                  href="https://wa.me/31620686868?text=Hallo%2C%20ik%20wil%20graag%20een%20afspraak%20voor%20onderhoud."
+                  href="https://wa.me/31717812525?text=Hallo%2C%20ik%20wil%20graag%20een%20afspraak%20voor%20onderhoud."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-4 p-4 border border-border hover:border-foreground/30 transition-all duration-300"

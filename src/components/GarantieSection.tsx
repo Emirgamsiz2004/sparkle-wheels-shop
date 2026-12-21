@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ShieldCheck, CheckCircle2, ArrowRight } from "lucide-react";
-import logoAutotrust from "@/assets/logo-autotrust.png";
+import logoAutotrust from "@/assets/logo-autotrust.webp";
 
 const punten = [
   "Officiële AutoTrust-garantie (BOVAG)",

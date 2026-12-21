@@ -16,7 +16,7 @@ import { sendLeadToAutoRM } from "@/lib/autorm";
 const tijdsloten = [
   "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
   "12:00", "12:30", "13:00", "13:30", "14:00", "14:30",
-  "15:00", "15:30", "16:00", "16:30", "17:00", "17:30",
+  "15:00", "15:30", "16:00", "16:30",
 ];
 
 const baseSchema = z.object({
@@ -158,8 +158,8 @@ const ServiceForm = ({ dienst }: ServiceFormProps) => {
           </div>
         </div>
         <div>
-          <label className="block text-[10px] tracking-[0.2em] uppercase font-body font-medium text-muted-foreground mb-2">Auto (merk, model, bouwjaar) *</label>
-          <input type="text" name="auto" value={formData.auto} onChange={handleChange} className="w-full bg-background border border-border px-4 py-3 text-sm font-body text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/30 transition-colors" placeholder="Bijv. Volkswagen Golf 2019" />
+          <label className="block text-[10px] tracking-[0.2em] uppercase font-body font-medium text-muted-foreground mb-2">Kenteken of auto *</label>
+          <input type="text" name="auto" value={formData.auto} onChange={handleChange} className="w-full bg-background border border-border px-4 py-3 text-sm font-body text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/30 transition-colors" placeholder="Bijv. AB-123-C of Volkswagen Golf 2019" />
           {errors.auto && <p className="text-xs text-red-400 mt-1 font-body">{errors.auto}</p>}
         </div>
 

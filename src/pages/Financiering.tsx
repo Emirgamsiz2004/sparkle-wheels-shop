@@ -18,7 +18,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Slider } from "@/components/ui/slider";
-import logoFinanciallease from "@/assets/logo-financiallease.png";
+import logoFinanciallease from "@/assets/logo-financiallease.webp";
 import { berekenLease, formatEuro, LEASE_DEFAULTS } from "@/lib/lease";
 
 const voordelen = [

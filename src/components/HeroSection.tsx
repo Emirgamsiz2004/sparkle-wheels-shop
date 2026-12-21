@@ -4,7 +4,8 @@ import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { supabase } from "@/integrations/supabase/client";
-import heroSlide1 from "@/assets/hero-slide-1.webp";
+
+const heroSlide1 = "/hero/home.webp";
 
 const GoogleG = () => (
   <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -79,6 +80,8 @@ const HeroSection = () => {
           transition={{ duration: 1.5, ease: "easeInOut" }}
           className="absolute inset-0"
         >
+          <picture>
+          {current === 0 && <source media="(max-width: 767px)" srcSet="/hero/home-mobiel.webp" />}
           <img
             src={slideSrcs[current] || slideSrcs[0]}
             alt="Platin Automotive showroom"
@@ -94,6 +97,7 @@ const HeroSection = () => {
                 : slidePositions[current].desktopPosition,
             }}
           />
+          </picture>
         </motion.div>
       </AnimatePresence>
 

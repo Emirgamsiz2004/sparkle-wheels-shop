@@ -6,6 +6,9 @@ const corsHeaders = {
 
 const SITE = "https://platinautomotive.nl";
 const BASE = "https://svl.autodealers.nl";
+// Winkelcode uit het Google Bedrijfsprofiel (hoofdlettergevoelig). Zonder deze code
+// keurt Google de auto's niet goed. Instellen als secret GOOGLE_STORE_CODE.
+const STORE_CODE = (Deno.env.get("GOOGLE_STORE_CODE") || "").trim();
 const LIST_URL = `${BASE}/occasions.aspx?did=91347&format=xml`;
 
 function xmlEscape(s: string | number | null | undefined): string {
@@ -23,9 +26,6 @@ function attr(block: string, name: string): string {
   return m ? m[1] : "";
 }
 
-function kentekenSlug(k: string): string {
-  return (k || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-}
 function kentekenUpper(k: string): string {
   return (k || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
@@ -34,43 +34,39 @@ function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 }
 
-const fuelMap: Record<string, string> = {
-  benzine: "Gasoline",
-  diesel: "Diesel",
-  elektrisch: "Electric",
-  electric: "Electric",
-  hybride: "Hybrid",
-  "plug-in hybride": "Plug-in Hybrid",
-  "plug-in": "Plug-in Hybrid",
-  lpg: "LPG",
+// Toegestane waarden: https://support.google.com/merchants/answer/11192663
+const engineMap: Record<string, string> = {
+  benzine: "petrol",
+  diesel: "diesel",
+  elektrisch: "electric",
+  electric: "electric",
+  hybride: "hybrid",
+  "plug-in hybride": "plug-in_hybrid",
+  "plug-in": "plug-in_hybrid",
+  lpg: "lpg",
 };
 
 const bodyMap: Record<string, string> = {
-  sedan: "Sedan",
-  hatchback: "Hatchback",
-  stationwagon: "Wagon",
-  station: "Wagon",
-  suv: "SUV",
-  cabrio: "Convertible",
-  cabriolet: "Convertible",
-  "coupé": "Coupe",
-  coupe: "Coupe",
-  mpv: "Minivan",
-  bestelwagen: "Van",
-  bestel: "Van",
+  sedan: "sedan",
+  hatchback: "hatchback",
+  stationwagon: "station_wagon",
+  station: "station_wagon",
+  suv: "suv",
+  cabrio: "convertible",
+  cabriolet: "convertible",
+  "coupé": "coupe",
+  coupe: "coupe",
+  mpv: "minivan",
 };
 
-function mapFuel(b: string): string {
-  if (!b) return "";
-  return fuelMap[b.toLowerCase()] || capitalize(b);
-}
-function mapTransmission(t: string): string {
-  if (!t) return "";
-  return t.toLowerCase().startsWith("automaat") ? "Automatic" : "Manual";
-}
-function mapBody(b: string): string {
-  if (!b) return "";
-  return bodyMap[b.toLowerCase()] || "";
+// Google staat motoren en bedrijfswagens niet toe in vehicle ads.
+const EXCLUDED_MAKES = ["harley", "ducati", "kawasaki", "yamaha", "ktm", "triumph", "vespa", "piaggio"];
+const EXCLUDED_BODIES = ["bestelwagen", "bestel", "bestelauto", "motor", "chopper", "scooter"];
+
+function isAllowedVehicle(v: any): boolean {
+  const merk = (v.merk || "").toLowerCase();
+  const soort = [v.carrosserie, v.model].map((x) => (x || "").toLowerCase());
+  return !EXCLUDED_MAKES.some((m) => merk.startsWith(m)) && !EXCLUDED_BODIES.some((b) => soort.includes(b));
 }
 
 function extractFeedStatus(block: string): string {
@@ -165,16 +161,17 @@ Deno.serve(async (req) => {
 
     const vehicles = await fetchList();
     const now = new Date().toISOString();
-    const year = new Date().getFullYear();
 
     const items: string[] = [];
 
     const eligible = vehicles.filter(
       (v: any) =>
-        v.feedStatus !== "verkocht" &&
+        v.feedStatus === "te_koop" &&
+        v.id &&
         v.prijs > 0 &&
         kentekenUpper(v.kenteken) &&
-        v.detailPath
+        v.detailPath &&
+        isAllowedVehicle(v)
     );
 
     const photoLists = await mapWithConcurrency(eligible, 8, (v: any) =>
@@ -183,76 +180,55 @@ Deno.serve(async (req) => {
     const photosByAid = new Map<string, string[]>();
     eligible.forEach((v: any, i: number) => photosByAid.set(v.id, photoLists[i] || []));
 
-    for (const v of vehicles) {
-      if (v.feedStatus === "verkocht") continue;
-      if (!v.prijs || v.prijs <= 0) continue;
-      const kentekenClean = kentekenUpper(v.kenteken);
-      const slug = kentekenSlug(v.kenteken);
-      if (!kentekenClean || !slug) continue;
-
+    for (const v of eligible) {
       const fotos = photosByAid.get(v.id) || [];
       const hoofdfoto = fotos[0] || v.afbeelding || "";
-      const extraFotos = fotos.slice(1, 11);
+      if (!hoofdfoto) continue; // zonder foto keurt Google de auto af
 
-      if (!kentekenClean || !slug) continue;
+      // Het id moet ook op de autopagina staan: daar staat het kenteken met streepjes.
+      const kenteken = String(v.kenteken).trim().toUpperCase();
+      const link = `${SITE}/voorraad/${v.id}`;
 
-      const title = `${v.merk} ${v.model}`.trim();
-      const link = `${SITE}/autos/${slug}`;
-
-      const km = v.kilometerstand
-        ? new Intl.NumberFormat("nl-NL").format(Number(v.kilometerstand))
-        : "";
-
-      const descParts = [
+      const km = v.kilometerstand ? new Intl.NumberFormat("nl-NL").format(Number(v.kilometerstand)) : "";
+      const description = [
         v.bouwjaar || "",
-        km ? `${km} Km` : "",
+        km ? `${km} km` : "",
         v.brandstof ? capitalize(v.brandstof) : "",
         v.transmissie || "",
-        v.carrosserie ? capitalize(v.carrosserie) : "",
+        v.carrosserie && v.carrosserie.toLowerCase() !== "overig" ? capitalize(v.carrosserie) : "",
         v.kleur ? capitalize(v.kleur) : "",
-        v.vermogen_pk ? `${v.vermogen_pk} Pk` : "",
-      ].filter(Boolean);
-      const description = descParts.join(" · ");
-
-      const price = `${Math.round(Number(v.prijs))}.00 EUR`;
-      const id = `tag:platinautomotive.nl,${year}:${kentekenClean}`;
+        v.vermogen_pk ? `${v.vermogen_pk} pk` : "",
+      ].filter(Boolean).join(" · ");
 
       const fields: string[] = [];
-      fields.push(`    <id>${xmlEscape(id)}</id>`);
-      fields.push(`    <g:id>${xmlEscape(kentekenClean)}</g:id>`);
-      fields.push(`    <title>${xmlEscape(title)}</title>`);
-      if (description) fields.push(`    <description>${xmlEscape(description)}</description>`);
-      fields.push(`    <link>${xmlEscape(link)}</link>`);
-      if (hoofdfoto) fields.push(`    <g:image_link>${xmlEscape(hoofdfoto)}</g:image_link>`);
-      for (const ef of extraFotos) {
-        fields.push(`    <g:additional_image_link>${xmlEscape(ef)}</g:additional_image_link>`);
-      }
-      fields.push(`    <g:price>${xmlEscape(price)}</g:price>`);
-      fields.push(`    <g:condition>used</g:condition>`);
-      fields.push(`    <g:vehicle_make>${xmlEscape(v.merk)}</g:vehicle_make>`);
-      fields.push(`    <g:vehicle_model>${xmlEscape(v.model)}</g:vehicle_model>`);
-      if (v.bouwjaar) fields.push(`    <g:vehicle_year>${xmlEscape(v.bouwjaar)}</g:vehicle_year>`);
-      if (v.kilometerstand) {
-        fields.push(
-          `    <g:vehicle_mileage><g:value>${xmlEscape(v.kilometerstand)}</g:value><g:unit>KM</g:unit></g:vehicle_mileage>`
-        );
-      }
-      const fuel = mapFuel(v.brandstof);
-      if (fuel) fields.push(`    <g:vehicle_fuel_type>${xmlEscape(fuel)}</g:vehicle_fuel_type>`);
-      const trans = mapTransmission(v.transmissie);
-      if (trans) fields.push(`    <g:vehicle_transmission>${trans}</g:vehicle_transmission>`);
-      if (v.kleur) fields.push(`    <g:color>${xmlEscape(capitalize(v.kleur))}</g:color>`);
-      const body = mapBody(v.carrosserie);
-      if (body) fields.push(`    <g:vehicle_body_style>${body}</g:vehicle_body_style>`);
-      fields.push(`    <g:google_product_category>916</g:google_product_category>`);
-      fields.push(`    <g:product_type>Car</g:product_type>`);
-      fields.push(`    <g:availability>in stock</g:availability>`);
-      fields.push(`    <g:brand>Platin Automotive</g:brand>`);
-      fields.push(`    <g:shipping>`);
-      fields.push(`      <g:country>NL</g:country>`);
-      fields.push(`      <g:service>Afhalen</g:service>`);
-      fields.push(`      <g:price>0.00 EUR</g:price>`);
-      fields.push(`    </g:shipping>`);
+      const add = (tag: string, value: string | number | null | undefined) => {
+        if (value !== null && value !== undefined && value !== "") {
+          fields.push(`    <${tag}>${xmlEscape(value)}</${tag}>`);
+        }
+      };
+
+      add("g:id", kenteken);
+      add("title", [v.merk, v.model, v.bouwjaar].filter(Boolean).join(" "));
+      add("description", description);
+      add("link", link);
+      add("g:link_template", `${link}?store={store_code}`);
+      add("g:image_link", hoofdfoto);
+      for (const foto of fotos.slice(1, 11)) add("g:additional_image_link", foto);
+      add("g:google_product_category", 916);
+      add("g:price", `${Math.round(Number(v.prijs))}.00 EUR`);
+      add("g:condition", "Used");
+      add("g:brand", v.merk);
+      add("g:model", v.model);
+      add("g:trim", (v.type || "").split("|")[0].trim());
+      add("g:year", v.bouwjaar);
+      add("g:mileage", v.kilometerstand ? `${v.kilometerstand} KM` : "");
+      add("g:color", v.kleur ? capitalize(v.kleur) : "");
+      add("g:body_style", bodyMap[(v.carrosserie || "").toLowerCase()]);
+      add("g:engine", engineMap[(v.brandstof || "").toLowerCase()]);
+      fields.push("    <g:vehicle_fulfillment>");
+      fields.push("      <g:option>in_store</g:option>");
+      if (STORE_CODE) fields.push(`      <g:store_code>${xmlEscape(STORE_CODE)}</g:store_code>`);
+      fields.push("    </g:vehicle_fulfillment>");
 
       items.push(`  <entry>\n${fields.join("\n")}\n  </entry>`);
     }

@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { trackLead } from "@/lib/tracking";
 
 export interface AutoRmLead {
   /** Volledige naam van de klant */
@@ -21,6 +22,7 @@ export async function sendLeadToAutoRM(lead: AutoRmLead): Promise<void> {
   try {
     const name = (lead.name || "").trim();
     if (!name) return;
+    trackLead(lead.subject);
     await supabase.functions.invoke("forward-lead", {
       body: {
         name,

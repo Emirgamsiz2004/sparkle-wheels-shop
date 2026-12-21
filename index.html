@@ -7,12 +7,12 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Orbitron:wght@400;500;600;700;800&display=swap"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript
       ><link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Orbitron:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
     /></noscript>
     <title>Platin Automotive | Occasions &amp; Garage Roelofarendsveen</title>
@@ -20,7 +20,52 @@
     <meta data-rh="true" name="description" content="Platin Automotive in Roelofarendsveen. Betrouwbare occasions, auto detailing, onderhoud &amp; reparatie. RDW-erkend familiebedrijf. Bel of WhatsApp!" />
     <meta name="robots" content="index, follow" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-    <link rel="preload" as="image" type="image/webp" href="/src/assets/hero-slide-1.webp" fetchpriority="high" />
+    <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
+    <link rel="preconnect" href="https://media-cdn.vwe.nl" />
+    <script>
+      // Snelle start: haal vast op wat déze pagina bovenaan nodig heeft, terwijl de rest nog laadt.
+      (function () {
+        var path = location.pathname.replace(/\/$/, "") || "/";
+        var foto = { "/": "home", "/diensten/onderhoud-reparatie": "garage" }[path];
+        if (foto) {
+          var l = document.createElement("link");
+          l.rel = "preload";
+          l.as = "image";
+          l.type = "image/webp";
+          l.href = "/hero/" + foto + (matchMedia("(max-width: 767px)").matches ? "-mobiel" : "") + ".webp";
+          l.setAttribute("fetchpriority", "high");
+          document.head.appendChild(l);
+        }
+        var key = "%VITE_SUPABASE_PUBLISHABLE_KEY%";
+        var haal = function (zoek) {
+          return fetch("%VITE_SUPABASE_URL%/functions/v1/fetch-voorraad" + zoek, {
+            headers: { apikey: key, Authorization: "Bearer " + key },
+          })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .catch(function () { return null; });
+        };
+        var auto = path.match(/^\/voorraad\/([^/]+)$/);
+        if (auto) {
+          window.__autoDetail = { id: decodeURIComponent(auto[1]), data: haal("?id=" + auto[1]) };
+          window.__autoDetail.data.then(function (d) {
+            // Hoofdfoto alvast ophalen; zelfde adres als getVoertuigFotoUrl() in src/lib/vwePhoto.ts
+            var v = d && d.vehicle;
+            if (!v || !v.fotos || !v.fotos[0] || v.dbStatus === "verkocht") return;
+            var u = new URL(v.fotos[0], "https://media-cdn.vwe.nl");
+            u.searchParams.delete("templateid");
+            u.searchParams.delete("overlay");
+            u.searchParams.set("templateid", "");
+            u.searchParams.set("overlay", "");
+            u.searchParams.set("w", window.innerWidth < 768 ? "800" : "1280");
+            var img = new Image();
+            img.fetchPriority = "high";
+            img.src = u.toString();
+          });
+        } else if (path === "/voorraad" || path === "/") {
+          window.__voorraad = haal("");
+        }
+      })();
+    </script>
     <meta name="author" content="Platin Automotive" />
     <meta name="google-site-verification" content="DOGInqKHSHZRu2TxzEqiLbQBAyxUyydqL3VzO_ZjgFQ" />
 
@@ -72,51 +117,14 @@
       }
     </script>
 
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '3114008422320838');
-      fbq('track', 'PageView');
-    </script>
     <meta name="twitter:title" content="Occasions &amp; Detailing Roelofarendsveen | Platin Automotive" />
     <meta property="og:description" content="Platin Automotive – uw betrouwbare autohandelaar in Roelofarendsveen. Occasions, detailing, onderhoud &amp; consignatie. RDW-erkend. Bel of WhatsApp ons!" />
     <meta name="twitter:description" content="Platin Automotive – uw betrouwbare autohandelaar in Roelofarendsveen. Occasions, detailing, onderhoud &amp; consignatie. RDW-erkend. Bel of WhatsApp ons!" />
     
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18095600065"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'AW-18095600065');
-    </script>
 
-    <!-- Google Analytics GA4 (alleen publieke website, niet /admin) -->
-    <script>
-      (function() {
-        if (window.location.pathname.toLowerCase().startsWith('/admin')) return;
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-SWYXLD9ET5';
-        document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        window.gtag = window.gtag || gtag;
-        gtag('js', new Date());
-        gtag('config', 'G-SWYXLD9ET5');
-      })();
-    </script>
+    <!-- Google Analytics, Google Ads en Meta Pixel laden pas na toestemming: zie src/lib/tracking.ts -->
   </head>
   <body>
-    <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=3114008422320838&ev=PageView&noscript=1"
-    /></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

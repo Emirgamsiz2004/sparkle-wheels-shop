@@ -6,12 +6,15 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 
-import Index from "./pages/Index";
 import ScrollToTop from "./components/ScrollToTop";
 import CookieBanner from "./components/CookieBanner";
 import AnnouncementBar from "./components/AnnouncementBar";
 import AppointmentOnlyNotice from "./components/AppointmentOnlyNotice";
 
+// Homepage apart van de basiscode: andere pagina's hoeven hem dan niet mee te laden.
+const loadIndex = () => import("./pages/Index");
+if (window.location.pathname === "/") void loadIndex();
+const Index = lazy(loadIndex);
 const Afspraak = lazy(() => import("./pages/Afspraak"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));

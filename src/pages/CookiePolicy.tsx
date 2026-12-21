@@ -47,8 +47,13 @@ const CookiePolicy = () => (
                   </tr>
                   <tr>
                     <td className="px-4 py-3 font-medium text-foreground">Analytisch</td>
-                    <td className="px-4 py-3">Helpen ons het websitegebruik te begrijpen en te verbeteren (bijv. Google Analytics).</td>
+                    <td className="px-4 py-3">Google Analytics: laat ons zien hoe de website wordt gebruikt. Alleen na uw toestemming.</td>
                     <td className="px-4 py-3">2 jaar</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-foreground">Marketing</td>
+                    <td className="px-4 py-3">Google Ads en Meta (Facebook en Instagram): meten welke advertenties werken en kunnen u advertenties tonen. Alleen na uw toestemming.</td>
+                    <td className="px-4 py-3">3 maanden</td>
                   </tr>
                 </tbody>
               </table>
@@ -57,7 +62,7 @@ const CookiePolicy = () => (
 
           <section>
             <h2 className="text-lg font-semibold text-foreground mb-3">3. Toestemming</h2>
-            <p>Bij uw eerste bezoek aan onze website vragen wij uw toestemming voor het plaatsen van niet-essentiële cookies. U kunt uw keuze op elk moment aanpassen door uw browserinstellingen te wijzigen of uw cookies te verwijderen.</p>
+            <p>Bij uw eerste bezoek aan onze website vragen wij uw toestemming voor het plaatsen van niet-essentiële cookies. U kunt uw keuze op elk moment aanpassen via “Cookie-instellingen” onderaan elke pagina.</p>
           </section>
 
           <section>

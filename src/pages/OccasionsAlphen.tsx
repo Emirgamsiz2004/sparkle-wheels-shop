@@ -27,7 +27,7 @@ Wij bieden handwas, foamwash, interieur dieptereiniging, polijsten en lakbescher
     }}
     onderhoudSection={{
       title: "Onderhoud & reparatie bij Alphen aan den Rijn",
-      text: `Zoek je een betrouwbare garage in de buurt van Alphen aan den Rijn? Wij verzorgen olieverversing, remmen, banden, airco-service en algemene reparaties voor alle merken.
+      text: `Zoek je een betrouwbare garage in de buurt van Alphen aan den Rijn? Wij verzorgen olieverversing, remmen, banden en algemene reparaties voor alle merken.
 
 RDW-erkend, eerlijke prijzen en geen verrassingen achteraf.`,
     }}

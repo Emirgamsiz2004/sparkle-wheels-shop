@@ -1,6 +1,7 @@
 import logo from "@/assets/logo.png";
 import marktplaatsLogo from "@/assets/marktplaats-logo.png";
 import { Link } from "react-router-dom";
+import { OPEN_COOKIE_SETTINGS } from "@/lib/tracking";
 import { APPOINTMENT_ONLY, isAppointmentOnlyActive } from "@/config/appointmentOnly";
 
 
@@ -118,6 +119,13 @@ const Footer = () => {
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
             <Link to="/privacybeleid" className="text-[9px] tracking-wider uppercase text-muted-foreground/40 hover:text-muted-foreground transition-colors">Privacy</Link>
             <Link to="/cookiebeleid" className="text-[9px] tracking-wider uppercase text-muted-foreground/40 hover:text-muted-foreground transition-colors">Cookies</Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}
+              className="text-[9px] tracking-wider uppercase text-muted-foreground/40 hover:text-muted-foreground transition-colors"
+            >
+              Cookie-instellingen
+            </button>
             <Link to="/algemene-voorwaarden" className="text-[9px] tracking-wider uppercase text-muted-foreground/40 hover:text-muted-foreground transition-colors">Voorwaarden</Link>
           </div>
 
