@@ -4,12 +4,12 @@ import { motion } from "framer-motion";
 import { ArrowRight, Search, Send, Car, MessageCircle, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { z } from "zod";
-import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ServiceSEOContent from "@/components/ServiceSEOContent";
 import verkoopImg from "@/assets/verkoop.jpg";
 import { sendLeadToAutoRM } from "@/lib/autorm";
+import AanvraagResultaat from "@/components/AanvraagResultaat";
 
 const zoekSchema = z.object({
   naam: z.string().trim().min(1, "Vul uw naam in").max(100),
@@ -24,16 +24,17 @@ const zoekSchema = z.object({
 const AutoZoeken = () => {
   const [formData, setFormData] = useState({ naam: "", telefoon: "", merk: "", model: "", bouwjaar: "", budget: "", wensen: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitted, setSubmitted] = useState(false);
-  const { toast } = useToast();
+  const [bezig, setBezig] = useState(false);
+  const [resultaat, setResultaat] = useState<{ gelukt: boolean; whatsappUrl: string } | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
     setErrors((prev) => ({ ...prev, [e.target.name]: "" }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (bezig) return;
     const result = zoekSchema.safeParse(formData);
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
@@ -58,7 +59,8 @@ const AutoZoeken = () => {
     ].filter(Boolean).join("\n");
 
     const message = encodeURIComponent(parts);
-    void sendLeadToAutoRM({
+    setBezig(true);
+    const gelukt = await sendLeadToAutoRM({
       name: d.naam,
       phone: d.telefoon,
       subject: "Auto zoeken",
@@ -66,10 +68,8 @@ const AutoZoeken = () => {
       message: [d.budget ? `Budget: ${d.budget}` : "", d.wensen].filter(Boolean).join("\n"),
     });
 
-    window.open(`https://wa.me/31717812525?text=${message}`, "_blank");
-
-    setSubmitted(true);
-    toast({ title: "Zoekopdracht verstuurd!", description: "We gaan voor u op zoek." });
+    setBezig(false);
+    setResultaat({ gelukt, whatsappUrl: `https://wa.me/31717812525?text=${message}` });
   };
 
   return (
@@ -149,17 +149,16 @@ const AutoZoeken = () => {
                 Vul onderstaand formulier in en wij gaan direct voor u op zoek.
               </p>
 
-              {submitted ? (
-                <div className="flex flex-col items-center justify-center py-10 text-center">
-                  <div className="w-12 h-12 border-2 border-foreground flex items-center justify-center mb-4">
-                    <Search className="w-5 h-5 text-foreground" />
-                  </div>
-                  <p className="text-foreground font-display font-semibold mb-2">Bedankt voor uw zoekopdracht!</p>
-                  <p className="text-muted-foreground font-body text-sm font-light">Wij gaan voor u op zoek en nemen contact op zodra we iets vinden.</p>
-                  <button onClick={() => { setSubmitted(false); setFormData({ naam: "", telefoon: "", merk: "", model: "", bouwjaar: "", budget: "", wensen: "" }); }} className="mt-6 text-[10px] tracking-[0.2em] uppercase font-body font-medium text-muted-foreground hover:text-foreground transition-colors">
-                    Nog een zoekopdracht
-                  </button>
-                </div>
+              {resultaat ? (
+                <AanvraagResultaat
+                  {...resultaat}
+                  tekst="Wij gaan voor u op zoek en nemen contact op zodra wij iets vinden."
+                  opnieuwLabel="Nog een zoekopdracht"
+                  onOpnieuw={() => {
+                    if (resultaat.gelukt) setFormData({ naam: "", telefoon: "", merk: "", model: "", bouwjaar: "", budget: "", wensen: "" });
+                    setResultaat(null);
+                  }}
+                />
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-5">
@@ -197,12 +196,12 @@ const AutoZoeken = () => {
                     <label className="block text-[10px] tracking-[0.2em] uppercase font-body font-medium text-muted-foreground mb-2">Overige wensen</label>
                     <textarea name="wensen" value={formData.wensen} onChange={handleChange} rows={3} className="w-full bg-background border border-border px-4 py-3 text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/30 transition-colors resize-none" placeholder="Bijv. kleur, uitvoering, automaat, max km-stand..." />
                   </div>
-                  <button type="submit" className="group inline-flex items-center gap-3 bg-foreground text-background px-7 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase hover:bg-foreground/90 transition-all duration-300">
+                  <button type="submit" disabled={bezig} className="group inline-flex items-center gap-3 bg-foreground text-background px-7 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase hover:bg-foreground/90 transition-all duration-300 disabled:opacity-60">
                     <Search className="w-3.5 h-3.5" />
-                    Zoekopdracht Versturen
+                    {bezig ? "Versturen..." : "Zoekopdracht Versturen"}
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </button>
-                  <p className="text-[10px] font-body text-muted-foreground/60 font-light">Uw zoekopdracht wordt via WhatsApp verstuurd. Vrijblijvend en zonder verplichtingen.</p>
+                  <p className="text-[10px] font-body text-muted-foreground/60 font-light">Vrijblijvend en zonder verplichtingen.</p>
                 </form>
               )}
             </motion.div>

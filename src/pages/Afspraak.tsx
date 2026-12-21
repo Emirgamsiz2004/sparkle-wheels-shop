@@ -211,7 +211,11 @@ const Afspraak = () => {
 
       const notitie = [autoDescriptor, form.opmerking].filter(Boolean).join("\n");
 
-      const { data: inserted, error } = await supabase.from("appointments").insert({
+      // Zelf het id maken: bezoekers mogen afspraken aanmaken maar niet teruglezen,
+      // dus .select() na de insert laat de hele aanvraag mislukken.
+      const id = crypto.randomUUID();
+      const { error } = await supabase.from("appointments").insert({
+        id,
         type: DB_TYPE[type],
         datum_tijd: dt.toISOString(),
         eind_datum_tijd: eind.toISOString(),
@@ -225,7 +229,7 @@ const Afspraak = () => {
         aanvrager_telefoon: form.telefoon,
         aanvrager_email: form.email,
         aanvrager_kenteken: vehicleKenteken.trim().toUpperCase() || null,
-      }).select("id").single();
+      });
 
       if (error) throw error;
 
@@ -248,7 +252,7 @@ const Afspraak = () => {
           body: {
             templateName: "afspraak-bevestiging",
             recipientEmail: form.email,
-            idempotencyKey: `afspraak-bev-${inserted!.id}`,
+            idempotencyKey: `afspraak-bev-${id}`,
             templateData: {
               naam: form.voornaam, type: TYPE_LABELS[type], datum: datumStr, tijdstip: time, voertuig,
             },
@@ -258,7 +262,7 @@ const Afspraak = () => {
           body: {
             templateName: "afspraak-notificatie-admin",
             recipientEmail: "info@platinautomotive.nl",
-            idempotencyKey: `afspraak-adm-${inserted!.id}`,
+            idempotencyKey: `afspraak-adm-${id}`,
             templateData: {
               isAanvraag: false, type: TYPE_LABELS[type],
               naam: `${form.voornaam} ${form.achternaam}`, email: form.email, telefoon: form.telefoon,
@@ -284,7 +288,11 @@ const Afspraak = () => {
         ? new Date(`${form.voorkeursdatum}T09:00:00`).toISOString()
         : new Date().toISOString();
 
-      const { data: inserted, error } = await supabase.from("appointments").insert({
+      // Zelf het id maken: bezoekers mogen afspraken aanmaken maar niet teruglezen,
+      // dus .select() na de insert laat de hele aanvraag mislukken.
+      const id = crypto.randomUUID();
+      const { error } = await supabase.from("appointments").insert({
+        id,
         type,
         datum_tijd: placeholderDt,
         status: "gepland",
@@ -297,7 +305,7 @@ const Afspraak = () => {
         aanvrager_telefoon: form.telefoon,
         aanvrager_email: form.email,
         aanvrager_kenteken: form.kenteken || null,
-      }).select("id").single();
+      });
 
       if (error) throw error;
 
@@ -315,7 +323,7 @@ const Afspraak = () => {
           body: {
             templateName: "afspraak-aanvraag-ontvangen",
             recipientEmail: form.email,
-            idempotencyKey: `aanvraag-bev-${inserted!.id}`,
+            idempotencyKey: `aanvraag-bev-${id}`,
             templateData: { naam: form.voornaam },
           },
         }),
@@ -323,7 +331,7 @@ const Afspraak = () => {
           body: {
             templateName: "afspraak-notificatie-admin",
             recipientEmail: "info@platinautomotive.nl",
-            idempotencyKey: `aanvraag-adm-${inserted!.id}`,
+            idempotencyKey: `aanvraag-adm-${id}`,
             templateData: {
               isAanvraag: true, type: TYPE_LABELS[type],
               naam: `${form.voornaam} ${form.achternaam}`, email: form.email, telefoon: form.telefoon,

@@ -4,7 +4,6 @@ import { nl } from "date-fns/locale";
 import { CalendarIcon, ArrowRight, Send, FileText, CalendarCheck } from "lucide-react";
 import { z } from "zod";
 import { cn } from "@/lib/utils";
-import { useToast } from "@/hooks/use-toast";
 import { Calendar } from "@/components/ui/calendar";
 import {
   Popover,
@@ -12,6 +11,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { sendLeadToAutoRM } from "@/lib/autorm";
+import AanvraagResultaat from "@/components/AanvraagResultaat";
 
 const tijdsloten = [
   "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
@@ -38,8 +38,8 @@ const ServiceForm = ({ dienst }: ServiceFormProps) => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [date, setDate] = useState<Date>();
   const [tijd, setTijd] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const { toast } = useToast();
+  const [bezig, setBezig] = useState(false);
+  const [resultaat, setResultaat] = useState<{ gelukt: boolean; whatsappUrl: string } | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -47,14 +47,15 @@ const ServiceForm = ({ dienst }: ServiceFormProps) => {
   };
 
   const reset = () => {
-    setSubmitted(false);
+    setResultaat(null);
     setFormData({ naam: "", telefoon: "", auto: "", omschrijving: "" });
     setDate(undefined);
     setTijd("");
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (bezig) return;
     const result = baseSchema.safeParse(formData);
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
@@ -74,7 +75,8 @@ const ServiceForm = ({ dienst }: ServiceFormProps) => {
       message = `Hallo, ik wil graag een afspraak maken voor ${dienst}.%0A%0ANaam: ${encodeURIComponent(result.data.naam)}%0ATelefoon: ${encodeURIComponent(result.data.telefoon)}%0AAuto: ${encodeURIComponent(result.data.auto)}%0AVoorkeursdatum: ${encodeURIComponent(datumTekst)}%0AVoorkeurstijd: ${encodeURIComponent(tijdTekst)}%0A%0A${encodeURIComponent(result.data.omschrijving)}`;
     }
 
-    void sendLeadToAutoRM({
+    setBezig(true);
+    const gelukt = await sendLeadToAutoRM({
       name: result.data.naam,
       phone: result.data.telefoon,
       subject: `${dienst} - ${activeTab === "offerte" ? "Offerte" : "Afspraak"}`,
@@ -82,33 +84,20 @@ const ServiceForm = ({ dienst }: ServiceFormProps) => {
       message: [result.data.omschrijving, date ? `Voorkeursdatum: ${format(date, "d MMMM yyyy", { locale: nl })}` : "", tijd ? `Voorkeurstijd: ${tijd}` : ""].filter(Boolean).join("\n"),
     });
 
-    window.open(`https://wa.me/31717812525?text=${message}`, "_blank");
-    setSubmitted(true);
-    toast({
-      title: activeTab === "offerte" ? "Offerte aangevraagd!" : "Afspraak aangevraagd!",
-      description: "We nemen zo snel mogelijk contact met u op via WhatsApp.",
-    });
+    setBezig(false);
+    setResultaat({ gelukt, whatsappUrl: `https://wa.me/31717812525?text=${message}` });
   };
 
-  if (submitted) {
+  if (resultaat) {
     return (
-      <div className="flex flex-col items-center justify-center py-10 text-center">
-        <div className="w-12 h-12 border-2 border-foreground flex items-center justify-center mb-4">
-          <Send className="w-5 h-5 text-foreground" />
-        </div>
-        <p className="text-foreground font-display font-semibold mb-2">Bedankt voor uw aanvraag!</p>
-        <p className="text-muted-foreground font-body text-sm font-light">
-          {activeTab === "offerte"
-            ? "We sturen u zo snel mogelijk een prijsindicatie via WhatsApp."
-            : "We bevestigen uw afspraak zo snel mogelijk via WhatsApp."}
-        </p>
-        <button
-          onClick={reset}
-          className="mt-6 text-[10px] tracking-[0.2em] uppercase font-body font-medium text-muted-foreground hover:text-foreground transition-colors"
-        >
-          Nog een aanvraag doen
-        </button>
-      </div>
+      <AanvraagResultaat
+        {...resultaat}
+        tekst={activeTab === "offerte"
+          ? "Wij sturen u zo snel mogelijk een prijsopgave."
+          : "Wij nemen contact met u op om de afspraak te bevestigen."}
+        opnieuwLabel="Nog een aanvraag doen"
+        onOpnieuw={resultaat.gelukt ? reset : () => setResultaat(null)}
+      />
     );
   }
 
@@ -229,14 +218,14 @@ const ServiceForm = ({ dienst }: ServiceFormProps) => {
           {errors.omschrijving && <p className="text-xs text-red-400 mt-1 font-body">{errors.omschrijving}</p>}
         </div>
 
-        <button type="submit" className="group inline-flex items-center gap-3 bg-foreground text-background px-7 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase hover:bg-foreground/90 transition-all duration-300">
+        <button type="submit" disabled={bezig} className="group inline-flex items-center gap-3 bg-foreground text-background px-7 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase hover:bg-foreground/90 transition-all duration-300 disabled:opacity-60">
           <Send className="w-3.5 h-3.5" />
-          {activeTab === "offerte" ? "Offerte Aanvragen" : "Afspraak Maken"}
+          {bezig ? "Versturen..." : activeTab === "offerte" ? "Offerte Aanvragen" : "Afspraak Maken"}
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
         </button>
 
         <p className="text-[10px] font-body text-muted-foreground/60 font-light">
-          Uw aanvraag wordt via WhatsApp verstuurd. Wij reageren zo snel mogelijk.
+          Wij reageren zo snel mogelijk op uw aanvraag.
         </p>
       </form>
     </div>

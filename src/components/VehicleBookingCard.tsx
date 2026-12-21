@@ -99,14 +99,18 @@ const VehicleBookingCard = ({ feedId, merk, model, kenteken }: Props) => {
       const voertuig = `${merk} ${model}${kenteken ? ` (${kenteken})` : ""}`;
       const datumStr = format(dt, "EEEE d MMMM yyyy", { locale: nl });
 
-      const { data: inserted, error } = await supabase.from("appointments").insert({
+      // Zelf het id maken: bezoekers mogen afspraken aanmaken maar niet teruglezen,
+      // dus .select() na de insert laat de hele aanvraag mislukken.
+      const id = crypto.randomUUID();
+      const { error } = await supabase.from("appointments").insert({
+        id,
         type, datum_tijd: dt.toISOString(), eind_datum_tijd: eind.toISOString(),
         vehicle_id: dbVehicleId,
         status: "gepland", bron: "website", is_aanvraag: false,
         aanvrager_voornaam: form.voornaam, aanvrager_achternaam: form.achternaam,
         aanvrager_telefoon: form.telefoon, aanvrager_email: form.email,
         notities: dbVehicleId ? null : `Voertuig (geen DB-koppeling): ${voertuig}`,
-      }).select("id").single();
+      });
       if (error) throw error;
 
       await sendLeadToAutoRM({
@@ -121,13 +125,13 @@ const VehicleBookingCard = ({ feedId, merk, model, kenteken }: Props) => {
       await Promise.all([
         supabase.functions.invoke("send-transactional-email", { body: {
           templateName: "afspraak-bevestiging", recipientEmail: form.email,
-          idempotencyKey: `afspraak-bev-${inserted.id}`,
+          idempotencyKey: `afspraak-bev-${id}`,
           templateData: { naam: form.voornaam, type: "Bezichtiging / proefrit",
             datum: datumStr, tijdstip: time, voertuig },
         }}),
         supabase.functions.invoke("send-transactional-email", { body: {
           templateName: "afspraak-notificatie-admin", recipientEmail: "info@platinautomotive.nl",
-          idempotencyKey: `afspraak-adm-${inserted.id}`,
+          idempotencyKey: `afspraak-adm-${id}`,
           templateData: { isAanvraag: false, type: "Bezichtiging / proefrit",
             naam: `${form.voornaam} ${form.achternaam}`, email: form.email, telefoon: form.telefoon,
             datum: datumStr, tijdstip: time, voertuig },

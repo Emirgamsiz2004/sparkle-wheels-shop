@@ -200,14 +200,18 @@ const MobileBookingSheet = ({ open, onClose, preselected = null }: Props) => {
         const datumStr = format(dt, "EEEE d MMMM yyyy", { locale: nl });
         const vehicleId = (sv as DBVehicle).id;
 
-        const { data: inserted, error } = await supabase.from("appointments").insert({
+        // Zelf het id maken: bezoekers mogen afspraken aanmaken maar niet teruglezen,
+        // dus .select() na de insert laat de hele aanvraag mislukken.
+        const id = crypto.randomUUID();
+        const { error } = await supabase.from("appointments").insert({
+          id,
           type, datum_tijd: dt.toISOString(), eind_datum_tijd: eind.toISOString(),
           vehicle_id: vehicleId || null,
           status: "gepland", bron: "website", is_aanvraag: false,
           aanvrager_voornaam: form.voornaam, aanvrager_achternaam: form.achternaam,
           aanvrager_telefoon: form.telefoon, aanvrager_email: form.email,
           notities: vehicleId ? null : `Voertuig (geen DB-koppeling): ${voertuig}`,
-        }).select("id").single();
+        });
         if (error) throw error;
 
         await sendLeadToAutoRM({
@@ -222,12 +226,12 @@ const MobileBookingSheet = ({ open, onClose, preselected = null }: Props) => {
         await Promise.all([
           supabase.functions.invoke("send-transactional-email", { body: {
             templateName: "afspraak-bevestiging", recipientEmail: form.email,
-            idempotencyKey: `afspraak-bev-${inserted!.id}`,
+            idempotencyKey: `afspraak-bev-${id}`,
             templateData: { naam: form.voornaam, type: TYPE_LABELS[type], datum: datumStr, tijdstip: time, voertuig },
           }}),
           supabase.functions.invoke("send-transactional-email", { body: {
             templateName: "afspraak-notificatie-admin", recipientEmail: "info@platinautomotive.nl",
-            idempotencyKey: `afspraak-adm-${inserted!.id}`,
+            idempotencyKey: `afspraak-adm-${id}`,
             templateData: { isAanvraag: false, type: TYPE_LABELS[type],
               naam: `${form.voornaam} ${form.achternaam}`, email: form.email, telefoon: form.telefoon,
               datum: datumStr, tijdstip: time, voertuig },
@@ -240,12 +244,16 @@ const MobileBookingSheet = ({ open, onClose, preselected = null }: Props) => {
           ? new Date(`${form.voorkeursdatum}T09:00:00`).toISOString()
           : new Date().toISOString();
 
-        const { data: inserted, error } = await supabase.from("appointments").insert({
+        // Zelf het id maken: bezoekers mogen afspraken aanmaken maar niet teruglezen,
+        // dus .select() na de insert laat de hele aanvraag mislukken.
+        const id = crypto.randomUUID();
+        const { error } = await supabase.from("appointments").insert({
+          id,
           type, datum_tijd: placeholderDt, status: "gepland", bron: "website", is_aanvraag: true,
           aanvraag_omschrijving: form.omschrijving, voorkeursdatum: form.voorkeursdatum || null,
           aanvrager_voornaam: form.voornaam, aanvrager_achternaam: form.achternaam,
           aanvrager_telefoon: form.telefoon, aanvrager_email: form.email,
-        }).select("id").single();
+        });
         if (error) throw error;
 
         await sendLeadToAutoRM({
@@ -259,12 +267,12 @@ const MobileBookingSheet = ({ open, onClose, preselected = null }: Props) => {
         await Promise.all([
           supabase.functions.invoke("send-transactional-email", { body: {
             templateName: "afspraak-aanvraag-ontvangen", recipientEmail: form.email,
-            idempotencyKey: `aanvraag-bev-${inserted!.id}`,
+            idempotencyKey: `aanvraag-bev-${id}`,
             templateData: { naam: form.voornaam },
           }}),
           supabase.functions.invoke("send-transactional-email", { body: {
             templateName: "afspraak-notificatie-admin", recipientEmail: "info@platinautomotive.nl",
-            idempotencyKey: `aanvraag-adm-${inserted!.id}`,
+            idempotencyKey: `aanvraag-adm-${id}`,
             templateData: { isAanvraag: true, type: TYPE_LABELS[type],
               naam: `${form.voornaam} ${form.achternaam}`, email: form.email, telefoon: form.telefoon,
               omschrijving: form.omschrijving, voorkeursdatum: form.voorkeursdatum },
