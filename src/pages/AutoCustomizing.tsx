@@ -2,7 +2,6 @@ import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowRight, Palette, Star, Wrench, Phone, MessageCircle, CheckCircle } from "lucide-react";
 import { Link } from "react-router-dom";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ServiceForm from "@/components/ServiceForm";
 import FloatingCTA from "@/components/FloatingCTA";
@@ -35,7 +34,6 @@ const AutoCustomizing = () => {
         <meta name="twitter:description" content="Geef jouw auto een unieke look bij Platin Automotive. Professioneel auto customizing in Roelofarendsveen: folie, styling en modificaties op maat." />
 
       </Helmet>
-      <Navbar />
       <FloatingCTA targetId="afspraak" label="Afspraak maken" />
 
       {/* Hero */}

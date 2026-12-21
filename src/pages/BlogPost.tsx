@@ -2,7 +2,6 @@ import { Helmet } from "react-helmet-async";
 import { useParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowLeft, Phone, MessageCircle, Calendar, Clock, Tag } from "lucide-react";
@@ -79,7 +78,6 @@ const BlogPost = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background">
-        <Navbar />
         <div className="pt-32 pb-20 px-5 md:px-[90px] max-w-[720px] mx-auto space-y-6">
           <Skeleton className="h-4 w-32" />
           <Skeleton className="h-10 w-full" />
@@ -99,7 +97,6 @@ const BlogPost = () => {
   if (!post) {
     return (
       <div className="min-h-screen bg-background">
-        <Navbar />
         <div className="pt-32 pb-20 px-5 text-center">
           <h1 className="text-2xl font-display font-bold text-foreground mb-4">
             Artikel niet gevonden
@@ -130,7 +127,6 @@ const BlogPost = () => {
           <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>
         )}
       </Helmet>
-      <Navbar />
 
       {/* Hero header area */}
       <div className="pt-28 md:pt-32 pb-8 px-5 md:px-[90px] max-w-[720px] mx-auto">

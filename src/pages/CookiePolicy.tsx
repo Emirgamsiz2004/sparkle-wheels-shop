@@ -1,5 +1,4 @@
 import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 import { Helmet } from "react-helmet-async";
 
 const CookiePolicy = () => (
@@ -10,7 +9,6 @@ const CookiePolicy = () => (
       <link rel="canonical" href="https://platinautomotive.nl/cookiebeleid" />
       <meta name="robots" content="index, follow" />
     </Helmet>
-    <Navbar />
     <main className="min-h-screen bg-background pt-24 pb-16">
       <div className="mx-auto max-w-3xl px-5 md:px-8">
         <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-8">Cookiebeleid</h1>

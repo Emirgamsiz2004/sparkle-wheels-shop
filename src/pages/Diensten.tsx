@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Car, Sparkles, Percent, Wrench, Search, Paintbrush, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import verkoopImg from "@/assets/service-verkoop.webp";
 import detailingImg from "@/assets/service-detailing.webp";
@@ -107,7 +106,6 @@ export default function Diensten() {
         />
         <link rel="canonical" href="https://platinautomotive.nl/diensten" />
       </Helmet>
-      <Navbar />
 
       <main className="min-h-screen bg-background">
         {/* Hero */}

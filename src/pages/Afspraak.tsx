@@ -8,7 +8,6 @@ import { nl } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AppointmentOnlyBanner from "@/components/AppointmentOnlyBanner";
 import { sendLeadToAutoRM } from "@/lib/autorm";
@@ -377,7 +376,6 @@ const Afspraak = () => {
         <meta name="twitter:description" content="Plan online een bezichtiging, proefrit of serviceafspraak bij Platin Automotive in Roelofarendsveen." />
 
       </Helmet>
-      <Navbar />
 
       <main className="max-w-3xl mx-auto px-4 py-12 md:py-20">
         <header className="text-center mb-10">

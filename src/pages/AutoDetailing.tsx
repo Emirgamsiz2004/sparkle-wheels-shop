@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { ArrowRight, Sparkles, Star, MessageCircle, Phone, CheckCircle, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ServiceForm from "@/components/ServiceForm";
 import FloatingCTA from "@/components/FloatingCTA";
@@ -70,7 +69,6 @@ const AutoDetailing = () => {
         <meta name="twitter:title" content="Auto Detailing Roelofarendsveen | Poetsen &amp; Polijsten | Platin Automotive" />
         <meta name="twitter:description" content="Professionele auto detailing in Roelofarendsveen. Handwas, polijsten, interieur reiniging en lakbescherming. Klanten uit Alphen, Leiden en omgeving welkom. Bel 071-781 25 25." />
       </Helmet>
-      <Navbar />
       <FloatingCTA targetId="afspraak" label="Afspraak maken" />
 
       {/* Hero */}

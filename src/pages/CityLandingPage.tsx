@@ -2,7 +2,6 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Check, Route, Wrench, ShieldCheck, Sparkles, Settings, Car, Calendar } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 
@@ -68,7 +67,6 @@ const CityLandingPage = ({
         <meta property="og:type" content="website" />
         <meta name="robots" content="index, follow" />
       </Helmet>
-      <Navbar />
 
       <section className="pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="container mx-auto px-6 lg:px-16 max-w-4xl">

@@ -2,7 +2,6 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowRight, Calendar } from "lucide-react";
@@ -37,7 +36,6 @@ const Blog = () => {
         <meta name="twitter:description" content="Lees onze automotive blog. Tips voor occasions kopen, auto detailing, onderhoud en meer. Actueel advies van Platin Automotive in Roelofarendsveen." />
 
       </Helmet>
-      <Navbar />
 
       <section className="pt-32 pb-20 px-5 md:px-[90px] max-w-[1920px] mx-auto">
         <div className="mb-12">

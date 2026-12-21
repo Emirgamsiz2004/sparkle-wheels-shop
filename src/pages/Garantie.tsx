@@ -1,5 +1,4 @@
 import { Helmet } from "react-helmet-async";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import { ShieldCheck, CheckCircle, AlertTriangle, Globe, FileDown, Phone, MessageCircle } from "lucide-react";
@@ -24,7 +23,6 @@ const Garantie = () => {
         <meta name="twitter:description" content="Zorgeloos rijden met een AutoTrust garantie via Platin Automotive. Instap en Uitgebreid garantiepakketten voor uw occasion." />
 
       </Helmet>
-      <Navbar />
 
       {/* Hero */}
       <section className="pt-28 pb-16 bg-gradient-to-b from-primary/5 to-background">

@@ -6,7 +6,6 @@ import { Link } from "react-router-dom";
 import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AppointmentOnlyBanner from "@/components/AppointmentOnlyBanner";
 import { sendLeadToAutoRM } from "@/lib/autorm";
@@ -199,7 +198,6 @@ const Contact = () => {
         <meta name="twitter:description" content="Neem contact op met Platin Automotive. Bel 071-781 25 25, stuur een WhatsApp of bezoek ons op Cilinderweg 99 in Roelofarendsveen. Ma–vr 10–18u." />
 
       </Helmet>
-      <Navbar />
 
       <section className="pt-32 pb-16 md:pb-28 lg:pb-36">
         <div className="container mx-auto px-6 lg:px-16">

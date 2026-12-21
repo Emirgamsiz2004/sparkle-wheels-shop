@@ -20,7 +20,6 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
@@ -114,7 +113,6 @@ const VoertuigDetail = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background">
-        <Navbar />
         <div className="pt-32 pb-20 flex items-center justify-center">
           <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
         </div>
@@ -126,7 +124,6 @@ const VoertuigDetail = () => {
   if (!vehicle) {
     return (
       <div className="min-h-screen bg-background">
-        <Navbar />
         <div className="pt-32 pb-20 text-center">
           <h1 className="text-2xl font-display font-bold text-foreground mb-4">Voertuig niet gevonden</h1>
           <Link to="/voorraad" className="text-primary hover:underline text-sm font-body">
@@ -145,7 +142,6 @@ const VoertuigDetail = () => {
         <meta name="description" content={metaDesc} />
         <link rel="canonical" href={`https://platinautomotive.nl/voorraad/${id}`} />
       </Helmet>
-      <Navbar />
 
       <section className="pt-28 pb-20 lg:pb-28">
         <div className="container mx-auto px-5 lg:px-16 max-w-[1920px]">

@@ -2,7 +2,6 @@ import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck, FileCheck, Eye, Handshake, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ServiceSEOContent from "@/components/ServiceSEOContent";
 import verkoopImg from "@/assets/verkoop.jpg";
@@ -46,7 +45,6 @@ const InEnVerkoop = () => {
         <meta name="twitter:description" content="Platin Automotive koopt en verkoopt auto's in Roelofarendsveen. Eerlijke inruilprijs, snelle afhandeling. Verkoop je auto vandaag – gratis waardebepaling!" />
 
       </Helmet>
-      <Navbar />
 
       {/* Hero */}
       <section className="relative h-[50vh] md:h-[60vh] overflow-hidden">

@@ -27,6 +27,24 @@ const topLevelLinks = [
   { label: "Over ons", href: "/over-ons", hasDropdown: true, items: overOnsItems },
 ];
 
+// Pagina's uit het menu alvast ophalen zodra het menu opengaat, zodat ze na een tik meteen klaarstaan.
+const laadMenuPaginas = () => {
+  void Promise.allSettled([
+    import("@/pages/Index"),
+    import("@/pages/Voorraad"),
+    import("@/pages/AutoDetailing"),
+    import("@/pages/Financiering"),
+    import("@/pages/InEnVerkoop"),
+    import("@/pages/OnderhoudReparatie"),
+    import("@/pages/AutoCustomizing"),
+    import("@/pages/AutoZoeken"),
+    import("@/pages/Consignatie"),
+    import("@/pages/OverOns"),
+    import("@/pages/Garantie"),
+    import("@/pages/Contact"),
+  ]);
+};
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -35,10 +53,30 @@ const Navbar = () => {
   const navigate = useNavigate();
 
   const handleNavClick = (href: string) => {
+    if (href === location.pathname) sluitMenu();
     navigate(href);
+  };
+
+  const sluitMenu = () => {
     setMobileOpen(false);
     setOpenDropdown(null);
   };
+
+  // Het menu blijft open tot de nieuwe pagina er staat; zo is er geen leeg scherm tussendoor.
+  useEffect(() => {
+    sluitMenu();
+  }, [location.pathname]);
+
+  // Pagina erachter niet laten meescrollen zolang het menu open is.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    laadMenuPaginas();
+    const vorige = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = vorige;
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -50,10 +88,7 @@ const Navbar = () => {
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6 }}
+      <nav
         className={`absolute left-0 right-0 top-[40px] z-[60] transition-colors duration-500 ${
           scrolled && !mobileOpen ? "bg-background/70 backdrop-blur-xl border-b border-border" : "bg-transparent"
         }`}
@@ -118,7 +153,10 @@ const Navbar = () => {
           <button
             className="md:hidden text-foreground relative w-5 h-5 z-[60]"
             onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Menu sluiten" : "Menu openen"}
+            aria-expanded={mobileOpen}
           >
+            <AnimatePresence initial={false}>
             <motion.span
               key={mobileOpen ? "close" : "open"}
               initial={{ opacity: 0, rotate: mobileOpen ? -90 : 90, scale: 0.5 }}
@@ -129,9 +167,10 @@ const Navbar = () => {
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </motion.span>
+            </AnimatePresence>
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile fullscreen overlay menu */}
       <AnimatePresence>
@@ -140,16 +179,12 @@ const Navbar = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden fixed inset-0 z-[55] bg-background/70 backdrop-blur-xl flex flex-col items-center justify-center gap-6"
+            transition={{ duration: 0.2 }}
+            className="md:hidden fixed inset-0 z-[55] bg-background/95 flex flex-col items-center justify-center gap-6"
           >
-            {topLevelLinks.map((link, i) => (
-              <motion.div
+            {topLevelLinks.map((link) => (
+              <div
                 key={link.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                transition={{ duration: 0.3, delay: i * 0.05 }}
                 className="flex flex-col items-center"
               >
                 {link.hasDropdown ? (
@@ -174,7 +209,7 @@ const Navbar = () => {
                             <Link
                               key={item.label}
                               to={item.href}
-                              onClick={() => { setMobileOpen(false); setOpenDropdown(null); }}
+                              onClick={() => { if (item.href === location.pathname) sluitMenu(); }}
                               className="text-xs font-body font-light tracking-[0.2em] uppercase text-muted-foreground/70 hover:text-foreground transition-colors"
                             >
                               {item.label}
@@ -192,13 +227,9 @@ const Navbar = () => {
                     {link.label}
                   </button>
                 )}
-              </motion.div>
+              </div>
             ))}
-            <motion.a
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              transition={{ duration: 0.3, delay: topLevelLinks.length * 0.05 }}
+            <a
               href="tel:+31717812525"
               className="group/call relative flex items-center gap-2 bg-muted border border-border text-foreground px-6 py-3 text-[10px] font-semibold tracking-[0.2em] uppercase overflow-hidden h-[42px] mt-4 transition-all duration-500 hover:border-accent hover:text-accent"
             >
@@ -210,7 +241,7 @@ const Navbar = () => {
                   <span className="h-[14px] flex items-center whitespace-nowrap">071-781 25 25</span>
                 </span>
               </span>
-            </motion.a>
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

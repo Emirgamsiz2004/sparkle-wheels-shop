@@ -1,5 +1,4 @@
 import { Helmet } from "react-helmet-async";
-import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import InventorySection from "@/components/InventorySection";
 import ServicesCompactSection from "@/components/ServicesCompactSection";
@@ -42,7 +41,6 @@ const Index = () => {
           ],
         })}</script>
       </Helmet>
-      <Navbar />
       <HeroSection />
       <InventorySection />
       <DetailingPakkettenSection />

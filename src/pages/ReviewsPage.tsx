@@ -3,7 +3,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { Star, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ReviewAvatar from "@/components/ReviewAvatar";
 
@@ -74,7 +73,6 @@ const ReviewsPage = () => {
         <meta name="twitter:description" content="Lees wat onze klanten zeggen over Platin Automotive. Bekijk alle Google Reviews." />
 
       </Helmet>
-      <Navbar />
       <main className="min-h-screen bg-background pt-20">
         <div className="container mx-auto px-5 lg:px-16 max-w-[1920px] py-12">
           {/* Back */}

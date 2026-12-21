@@ -15,7 +15,6 @@ import {
   Percent,
   Moon,
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Slider } from "@/components/ui/slider";
 import logoFinanciallease from "@/assets/logo-financiallease.webp";
@@ -74,7 +73,6 @@ const Financiering = () => {
         <meta property="og:type" content="website" />
         <meta name="robots" content="index, follow" />
       </Helmet>
-      <Navbar />
 
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-gradient-to-b from-primary/5 to-background">

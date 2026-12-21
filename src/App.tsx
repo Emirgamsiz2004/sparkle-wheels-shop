@@ -3,9 +3,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 
+import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
 import CookieBanner from "./components/CookieBanner";
 import AnnouncementBar from "./components/AnnouncementBar";
@@ -48,44 +49,56 @@ const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 5 * 60_000, refetchOnWindowFocus: false } },
 });
 
+// De navigatiebalk staat buiten de pagina's: zo blijft hij staan bij het wisselen van pagina.
+const MetNavbar = () => (
+  <>
+    <Navbar />
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <Outlet />
+    </Suspense>
+  </>
+);
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+        <BrowserRouter future={{ v7_startTransition: true }}>
           <ScrollToTop />
           <AnnouncementBar />
           <Suspense fallback={<div className="min-h-screen bg-background" />}>
             <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/voorraad" element={<Voorraad />} />
-              <Route path="/voorraad/:id" element={<VoorraadDetailPage />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:slug" element={<BlogPost />} />
-              <Route path="/consignatie" element={<Consignatie />} />
-              <Route path="/consignatie-voorwaarden" element={<ConsignatieVoorwaarden />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/afspraak" element={<Afspraak />} />
-              <Route path="/over-ons" element={<OverOns />} />
-              <Route path="/diensten" element={<Diensten />} />
-              <Route path="/diensten/in-en-verkoop" element={<InEnVerkoop />} />
-              <Route path="/diensten/onderhoud-reparatie" element={<OnderhoudReparatie />} />
-              <Route path="/diensten/auto-detailing" element={<AutoDetailing />} />
-              <Route path="/diensten/auto-zoeken" element={<AutoZoeken />} />
-              <Route path="/diensten/auto-customizing" element={<AutoCustomizing />} />
-              <Route path="/privacybeleid" element={<PrivacyPolicy />} />
-              <Route path="/cookiebeleid" element={<CookiePolicy />} />
-              <Route path="/algemene-voorwaarden" element={<AlgemeneVoorwaarden />} />
+              <Route element={<MetNavbar />}>
+                <Route path="/" element={<Index />} />
+                <Route path="/voorraad" element={<Voorraad />} />
+                <Route path="/voorraad/:id" element={<VoorraadDetailPage />} />
+                <Route path="/blog" element={<Blog />} />
+                <Route path="/blog/:slug" element={<BlogPost />} />
+                <Route path="/consignatie" element={<Consignatie />} />
+                <Route path="/consignatie-voorwaarden" element={<ConsignatieVoorwaarden />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/afspraak" element={<Afspraak />} />
+                <Route path="/over-ons" element={<OverOns />} />
+                <Route path="/diensten" element={<Diensten />} />
+                <Route path="/diensten/in-en-verkoop" element={<InEnVerkoop />} />
+                <Route path="/diensten/onderhoud-reparatie" element={<OnderhoudReparatie />} />
+                <Route path="/diensten/auto-detailing" element={<AutoDetailing />} />
+                <Route path="/diensten/auto-zoeken" element={<AutoZoeken />} />
+                <Route path="/diensten/auto-customizing" element={<AutoCustomizing />} />
+                <Route path="/privacybeleid" element={<PrivacyPolicy />} />
+                <Route path="/cookiebeleid" element={<CookiePolicy />} />
+                <Route path="/algemene-voorwaarden" element={<AlgemeneVoorwaarden />} />
+                <Route path="/occasions-alphen-aan-den-rijn" element={<OccasionsAlphen />} />
+                <Route path="/occasions-leiden" element={<OccasionsLeiden />} />
+                <Route path="/occasions-zoetermeer" element={<OccasionsZoetermeer />} />
+                <Route path="/occasions-den-haag" element={<OccasionsDenHaag />} />
+                <Route path="/garantie" element={<Garantie />} />
+                <Route path="/financiering" element={<Financiering />} />
+                <Route path="/reviews" element={<ReviewsPage />} />
+              </Route>
               <Route path="/proefrit/:token" element={<ProefritFormulier />} />
-              <Route path="/occasions-alphen-aan-den-rijn" element={<OccasionsAlphen />} />
-              <Route path="/occasions-leiden" element={<OccasionsLeiden />} />
-              <Route path="/occasions-zoetermeer" element={<OccasionsZoetermeer />} />
-              <Route path="/occasions-den-haag" element={<OccasionsDenHaag />} />
-              <Route path="/garantie" element={<Garantie />} />
-              <Route path="/financiering" element={<Financiering />} />
-              <Route path="/reviews" element={<ReviewsPage />} />
               <Route path="/unsubscribe" element={<Unsubscribe />} />
               <Route path="/admin/*" element={<Navigate to="/" replace />} />
               <Route path="*" element={<NotFound />} />

@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { ArrowRight, Search, Send, Car, MessageCircle, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { z } from "zod";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ServiceSEOContent from "@/components/ServiceSEOContent";
 import verkoopImg from "@/assets/verkoop.jpg";
@@ -87,7 +86,6 @@ const AutoZoeken = () => {
         <meta name="twitter:description" content="Kunnen we jouw droomauto niet vinden? Platin Automotive zoekt hem voor jou! Gratis zoekopdracht in heel Nederland. Vertel ons wat je zoekt." />
 
       </Helmet>
-      <Navbar />
 
       {/* Hero */}
       <section className="relative h-[50vh] md:h-[60vh] overflow-hidden">

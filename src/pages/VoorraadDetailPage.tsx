@@ -18,7 +18,6 @@ import {
   ChevronRight, Zap, Droplets, Leaf, DoorOpen, Cog, FileCheck,
   Users, Globe, Wrench, Weight, Cylinder, Hash, UserCheck, Receipt,
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const fmt = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", minimumFractionDigits: 0 });
@@ -147,7 +146,6 @@ const VoorraadDetailPage = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background">
-        <Navbar />
         <div className="pt-32 pb-20 flex flex-col items-center justify-center gap-4">
           <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
           <p className="text-sm text-muted-foreground font-body">Voertuig laden…</p>
@@ -160,7 +158,6 @@ const VoorraadDetailPage = () => {
   if (isError || !vehicle) {
     return (
       <div className="min-h-screen bg-background">
-        <Navbar />
         <div className="pt-32 pb-20 text-center">
           <h1 className="text-2xl font-display font-bold text-foreground mb-4">Voertuig niet gevonden</h1>
           <Link to="/voorraad" className="text-primary hover:underline text-sm font-body">
@@ -212,7 +209,6 @@ const VoorraadDetailPage = () => {
           })}</script>
         )}
       </Helmet>
-      <Navbar />
 
       <section className="pt-24 lg:pt-28 pb-16 lg:pb-28">
         <div className="container mx-auto px-4 lg:px-16 max-w-[1920px]">

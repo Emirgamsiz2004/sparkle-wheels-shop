@@ -1,7 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { MessageCircle, Phone } from "lucide-react";
 import { motion } from "framer-motion";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ServiceForm from "@/components/ServiceForm";
 import ServiceSEOContent from "@/components/ServiceSEOContent";
@@ -30,7 +29,6 @@ const OnderhoudReparatie = () => {
         <meta name="twitter:title" content="Auto Onderhoud &amp; Reparatie Roelofarendsveen | Platin Automotive" />
         <meta name="twitter:description" content="Auto onderhoud in Roelofarendsveen, vlak bij de A4. Kleine beurt vanaf €149, remmen, accu en storingen. Vooraf een prijs op uw kenteken. App of bel ons." />
       </Helmet>
-      <Navbar />
 
       {/* Hero */}
       <section className="relative min-h-[560px] md:min-h-[620px] flex items-end overflow-hidden">

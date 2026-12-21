@@ -2,7 +2,6 @@ import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowRight, MapPin, Phone, Mail, Clock, ShieldCheck, Users, Heart, Star } from "lucide-react";
 import { Link } from "react-router-dom";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import aboutImg from "@/assets/about.jpg";
 import heroBg from "@/assets/hero-bg.webp";
@@ -23,7 +22,6 @@ const OverOns = () => {
         <meta name="twitter:description" content="Leer Platin Automotive kennen. Een RDW-erkend familiebedrijf in Roelofarendsveen gespecialiseerd in occasions, detailing en persoonlijk contact." />
 
       </Helmet>
-      <Navbar />
 
       {/* SECTIE 1 — Hero */}
       <section className="relative h-[60vh] md:h-[70vh] overflow-hidden">

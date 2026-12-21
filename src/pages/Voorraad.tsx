@@ -2,7 +2,6 @@ import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Loader2, AlertTriangle, ChevronLeft, ChevronRight } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VoorraadCard from "@/components/VoorraadCard";
 import { useVoorraadFeed } from "@/hooks/useVoorraadFeed";
@@ -54,7 +53,6 @@ const Voorraad = () => {
         })}</script>
       </Helmet>
 
-      <Navbar />
 
       <section className="pt-32 pb-28 lg:pb-36">
         <div className="container mx-auto px-6 lg:px-16">

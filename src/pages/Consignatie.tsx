@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, Loader2, ShieldCheck, FileCheck, HelpCircle, Euro, Clock, Handshake, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -365,7 +364,6 @@ const Consignatie = () => {
         <meta name="twitter:description" content="Wil je je auto verkopen zonder gedoe? Platin Automotive verkoopt jouw auto via consignatie – zorgeloos, veilig en voor de beste prijs. Gratis taxatie!" />
 
       </Helmet>
-      <Navbar />
 
       <section className="pt-32 pb-28 lg:pb-36">
         <div className="container mx-auto px-6 lg:px-16 max-w-2xl">

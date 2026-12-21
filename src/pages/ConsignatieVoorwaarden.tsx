@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ChevronDown, Phone, CalendarCheck } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const sections: { title: string; content: React.ReactNode }[] = [
@@ -129,7 +128,6 @@ const ConsignatieVoorwaarden = () => {
         <link rel="canonical" href="https://platinautomotive.nl/consignatie-voorwaarden" />
         <meta name="robots" content="index, follow" />
       </Helmet>
-      <Navbar />
 
       {/* Hero */}
       <section className="pt-32 pb-16 bg-background border-b border-border">
