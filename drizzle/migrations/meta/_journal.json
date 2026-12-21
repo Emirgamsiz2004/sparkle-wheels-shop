@@ -8,6 +8,13 @@
       "when": 1796767321041,
       "tag": "0000_restrict_signature_reads_to_own_folder",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797863922699,
+      "tag": "0001_harden_email_queue_functions_and_public_form_inserts",
+      "breakpoints": true
     }
   ]
 }
