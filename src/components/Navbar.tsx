@@ -179,12 +179,16 @@ const Navbar = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.3 }}
             className="md:hidden fixed inset-0 z-[55] bg-background/70 backdrop-blur-xl overflow-y-auto overscroll-contain flex flex-col items-center justify-start pt-[168px] pb-10 gap-6 [&>*]:shrink-0"
           >
-            {topLevelLinks.map((link) => (
-              <div
+            {topLevelLinks.map((link, i) => (
+              <motion.div
                 key={link.label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10 }}
+                transition={{ duration: 0.3, delay: i * 0.05 }}
                 className="flex flex-col items-center"
               >
                 {link.hasDropdown ? (
@@ -227,9 +231,13 @@ const Navbar = () => {
                     {link.label}
                   </button>
                 )}
-              </div>
+              </motion.div>
             ))}
-            <a
+            <motion.a
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              transition={{ duration: 0.3, delay: topLevelLinks.length * 0.05 }}
               href="tel:+31717812525"
               className="group/call relative flex items-center gap-2 bg-muted border border-border text-foreground px-6 py-3 text-[10px] font-semibold tracking-[0.2em] uppercase overflow-hidden h-[42px] mt-4 transition-all duration-500 hover:border-accent hover:text-accent"
             >
@@ -241,7 +249,7 @@ const Navbar = () => {
                   <span className="h-[14px] flex items-center whitespace-nowrap">071-781 25 25</span>
                 </span>
               </span>
-            </a>
+            </motion.a>
           </motion.div>
         )}
       </AnimatePresence>
