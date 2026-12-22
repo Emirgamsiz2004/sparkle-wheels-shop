@@ -180,7 +180,7 @@ const Navbar = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden fixed inset-0 z-[55] bg-background overflow-y-auto overscroll-contain flex flex-col items-center justify-start pt-[168px] pb-10 gap-6 [&>*]:shrink-0"
+            className="md:hidden fixed inset-0 z-[55] bg-background/70 backdrop-blur-xl overflow-y-auto overscroll-contain flex flex-col items-center justify-start pt-[168px] pb-10 gap-6 [&>*]:shrink-0"
           >
             {topLevelLinks.map((link) => (
               <div
